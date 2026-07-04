@@ -1,0 +1,22 @@
+{
+  "tahoe_cells": 37648,
+  "tissue_train_control_cells": 633,
+  "tissue_inference_rows": 48,
+  "combined_shape": [
+    38329,
+    5000
+  ],
+  "drug_panel": [
+    {
+      "drug": "Osimertinib (mesylate)",
+      "tier": "tier1_tahoe_vocab"
+    }
+  ],
+  "splits": {
+    "train": 34568,
+    "valid": 3713,
+    "ood": 48
+  },
+  "contexts": 22,
+  "leakage_non_tn_train_cells": 0
+}

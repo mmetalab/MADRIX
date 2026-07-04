@@ -1,0 +1,2 @@
+patient_id,driver_group,malignant_state,drug,drug_tier,n_baseline_cells,pred_delta_l2,pred_delta_mean_abs,top_up_genes,top_down_genes
+TH205,EGFR,Malignant,Osimertinib (mesylate),tier1_tahoe_vocab,18,9.275485038757324,0.036425523459911346,SFTPA1;MUC5B;MAP4K4;SFTPA2;LIMCH1;KRT14;SLPI;ZFP36;CEACAM5;BPIFB1,MALAT1;AZGP1;NEAT1;KCNQ1OT1;NUPR1;ISG15;MEG3;MMP7;PIGR;ADAM28

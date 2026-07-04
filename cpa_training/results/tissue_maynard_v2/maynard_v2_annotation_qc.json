@@ -1,0 +1,87 @@
+{
+  "input": "/Users/cheng.wang/Documents/GitHub/cpa/datasets/tissue_maynard/maynard2020_cpa_ready.h5ad",
+  "output": "/Users/cheng.wang/Documents/GitHub/cpa/datasets/tissue_maynard/maynard2020_cpa_ready_v2.h5ad",
+  "clinical_driver_columns": [
+    "genetic_hormonal_features"
+  ],
+  "n_cells": 19777,
+  "primary_driver_counts": {
+    "EGFR": 9280,
+    "BRAF": 4782,
+    "ALK": 4365,
+    "ROS1": 972,
+    "KRAS": 348,
+    "unknown": 30
+  },
+  "driver_variant_counts": {
+    "EGFR del19": 6035,
+    "BRAF V600E": 4782,
+    "ALK fusion": 4365,
+    "EGFR L858R": 2662,
+    "ROS1 fusion": 972,
+    "EGFR": 583,
+    "KRAS G12C": 348,
+    "unknown": 30
+  },
+  "cell_type_clean_counts": {
+    "Macrophage": 4544,
+    "Malignant": 3184,
+    "T_cell": 3166,
+    "Fibroblast": 2403,
+    "unknown": 1520,
+    "Plasma": 1228,
+    "Endothelial": 829,
+    "Epithelial": 783,
+    "B_cell": 614,
+    "Mast": 554,
+    "NK_cell": 459,
+    "Dendritic": 256,
+    "Lymphovascular": 237
+  },
+  "cell_state_clean_counts": {
+    "Macrophage": 4544,
+    "T_cell": 3166,
+    "Fibroblast": 1637,
+    "unknown": 1520,
+    "Plasma": 1228,
+    "Endothelial": 829,
+    "Epithelial": 783,
+    "Myofibroblast": 766,
+    "Malignant": 698,
+    "B_cell": 614,
+    "Mast": 554,
+    "EMT III": 530,
+    "NK_cell": 459,
+    "Interferon/MHC-II (I)": 349,
+    "Protein maturation": 301,
+    "Stress": 264,
+    "Dendritic": 256,
+    "Lymphovascular": 237,
+    "EpiSen": 136,
+    "Cell Cycle - G2/M": 124,
+    "Hypoxia": 114,
+    "Cell Cycle - G1/S": 106,
+    "Respiration": 102,
+    "Alveolar": 88,
+    "Secreted II": 74,
+    "MP41 (Unassigned)": 41,
+    "MYC": 40,
+    "Secreted I": 36,
+    "Stress (in vitro)": 27,
+    "Unfolded protein response": 25
+  },
+  "tissue_role_v2_counts": {
+    "context_only": 16627,
+    "validation_observed": 2517,
+    "train_control": 633
+  },
+  "prediction_support_counts": {
+    "not_predictable": 16593,
+    "insufficient_tn": 2591,
+    "primary": 413,
+    "low_support": 178,
+    "unknown_driver": 2
+  },
+  "predictable_train_groups": 24,
+  "myc_mutation_positive_cells_v2": 0
+}

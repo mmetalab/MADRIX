@@ -1,0 +1,70 @@
+source,group,rank,gene
+plotted,,,EPCAM
+plotted,,,KRT18
+plotted,,,SFTPA1
+plotted,,,CD3D
+plotted,,,NKG7
+plotted,,,MS4A1
+plotted,,,JCHAIN
+plotted,,,LYZ
+plotted,,,C1QA
+plotted,,,COL1A1
+plotted,,,DCN
+plotted,,,PECAM1
+plotted,,,VWF
+plotted,,,TPSAB1
+plotted,,,CPA3
+plotted,,,TYROBP
+plotted,,,FCER1G
+plotted,,,IFI30
+cell_type_deg,Macrophage,1,TYROBP
+cell_type_deg,Macrophage,2,FCER1G
+cell_type_deg,Macrophage,3,IFI30
+cell_type_deg,Malignant,1,KRT19
+cell_type_deg,Malignant,2,CLDN4
+cell_type_deg,Malignant,3,KRT8
+cell_type_deg,T_cell,1,CD3D
+cell_type_deg,T_cell,2,IL32
+cell_type_deg,T_cell,3,PTPRCAP
+cell_type_deg,Fibroblast,1,CALD1
+cell_type_deg,Fibroblast,2,COL1A2
+cell_type_deg,Fibroblast,3,DCN
+cell_type_deg,Plasma,1,MZB1
+cell_type_deg,Plasma,2,SSR4
+cell_type_deg,Plasma,3,DERL3
+cell_type_deg,Endothelial,1,EPAS1
+cell_type_deg,Endothelial,2,VWF
+cell_type_deg,Endothelial,3,CLEC14A
+cell_type_deg,Epithelial,1,SLPI
+cell_type_deg,Epithelial,2,KRT18
+cell_type_deg,Epithelial,3,CYB5A
+cell_type_deg,B_cell,1,MS4A1
+cell_type_deg,B_cell,2,CD79A
+cell_type_deg,B_cell,3,CXCR4
+cell_type_deg,Mast,1,TPSAB1
+cell_type_deg,Mast,2,CPA3
+cell_type_deg,Mast,3,MS4A2
+malignant_state_deg,Malignant,1,EEF2
+malignant_state_deg,Malignant,2,RNASE1
+malignant_state_deg,Malignant,3,SFTPB
+malignant_state_deg,EMT III,1,S100P
+malignant_state_deg,EMT III,2,MYL12A
+malignant_state_deg,EMT III,3,SH3KBP1
+malignant_state_deg,Interferon/MHC-II (I),1,OAS1
+malignant_state_deg,Interferon/MHC-II (I),2,UBE2L6
+malignant_state_deg,Interferon/MHC-II (I),3,HLA-E
+malignant_state_deg,Protein maturation,1,PDIA3
+malignant_state_deg,Protein maturation,2,RPN2
+malignant_state_deg,Protein maturation,3,HSP90B1
+malignant_state_deg,Stress,1,JUN
+malignant_state_deg,Stress,2,DNAJB1
+malignant_state_deg,Stress,3,FOS
+malignant_state_deg,EpiSen,1,TACSTD2
+malignant_state_deg,EpiSen,2,MUC20
+malignant_state_deg,EpiSen,3,NCCRP1
+malignant_state_deg,Cell Cycle - G2/M,1,PTTG1
+malignant_state_deg,Cell Cycle - G2/M,2,HMGB2
+malignant_state_deg,Cell Cycle - G2/M,3,CCNB1
+malignant_state_deg,Hypoxia,1,ERO1A
+malignant_state_deg,Hypoxia,2,EGLN3
+malignant_state_deg,Hypoxia,3,LDHA

@@ -1,0 +1,2 @@
+patient_id,driver_group,malignant_state,drug,observed_treatment,n_tn_cells,n_tx_cells,pearson_delta,cosine_delta,top100_up_overlap,top100_down_overlap,pred_delta_l2,observed_delta_l2,observed_top_up_genes,observed_top_down_genes
+TH226,EGFR,Malignant,Osimertinib (mesylate),osimertinib,9,13,0.2180294263690235,0.21908890072267687,0.23,0.56,4.154743194580078,8.453596115112305,KRT14;KRT6A;KRT17;S100A9;IFITM1;KRT16;C1R;TGFBI;KRT5;ITGB4,RNASE1;MALAT1;CD55;RGS16;CEACAM6;SLC34A2;HSP90AA1;EMP2;ICAM1;FTL

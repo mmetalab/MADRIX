@@ -1,0 +1,94 @@
+holdout_patient,patient_id,cell_state_clean,primary_driver_gene,drug,drug_target_class,driver_matched_drug,validation_scope,n_tn_cells,n_tx_cells,pearson_delta,cosine_delta,top100_up_overlap,top100_down_overlap
+TH205,TH205,Malignant,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.06698183298894639,-0.066374181831598,0.21,0.18
+TH205,TH205,Malignant,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.07280081734318238,-0.0721961562055399,0.21,0.17
+TH205,TH205,Malignant,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.07620957906937782,-0.0755720371893614,0.21,0.18
+TH205,TH205,Malignant,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.07543111429607992,-0.0748072517083951,0.21,0.18
+TH205,TH205,Malignant,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.06646333799735488,-0.0658534643948197,0.22,0.18
+TH205,TH205,Malignant,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.0677099079665868,-0.0670816360506165,0.21,0.18
+TH226,TH226,Malignant,EGFR,Osimertinib (mesylate),EGFR_TKI,True,strict_patient_state_drug,9,13,0.41551808967293963,0.4157981126185781,0.21,0.59
+TH226,TH226,Malignant,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.24937502088030974,-0.2491374294841884,0.17,0.09
+TH226,TH226,Malignant,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.2514682399109064,-0.2511851219670702,0.16,0.1
+TH226,TH226,Malignant,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.25606992924595334,-0.2557630256232883,0.16,0.09
+TH226,TH226,Malignant,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,70,180,-0.25354390496090495,-0.2532589798509352,0.16,0.09
+TH226,TH226,Malignant,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.24783586795004967,-0.2476142704992046,0.17,0.09
+TH226,TH226,Malignant,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,70,180,-0.250211649115005,-0.2499507687828108,0.17,0.09
+TH227,TH227,Malignant,ALK,Crizotinib (PF-02341066),ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.05007741262678075,-0.0168670852577302,0.18,0.21
+TH227,TH227,Malignant,ALK,crizotinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.04926550252065124,-0.0204448636104698,0.18,0.21
+TH227,TH227,Malignant,ALK,(S)-Crizotinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.049256168355436246,-0.0204506440117236,0.18,0.21
+TH227,TH227,Malignant,ALK,Crizotinib (hydrochloride),ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.04943415617104333,-0.0196450374626822,0.18,0.21
+TH227,TH227,Malignant,ALK,Entrectinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.05227121639650425,-0.0174632882184314,0.18,0.22
+TH227,TH227,Malignant,ALK,Dabrafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.05292730712053168,0.0988135633612577,0.26,0.27
+TH227,TH227,Malignant,ALK,Vemurafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.05123508710649794,0.0972708790436895,0.27,0.26
+TH227,TH227,Malignant,ALK,Encorafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.05457753619272773,0.0996533246252818,0.27,0.27
+TH227,TH227,Malignant,ALK,Trametinib (GSK1120212),BRAF_MEK,False,pooled_driver_state_class,100,140,0.05112139259316568,0.0969778093135216,0.26,0.27
+TH227,TH227,Malignant,ALK,Trametinib (DMSO_TF solvate),BRAF_MEK,False,pooled_driver_state_class,100,140,0.05174749197438838,0.0973439881926867,0.25,0.27
+TH227,TH227,Malignant,ALK,Trametinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.05165859378367747,0.0972355120613936,0.25,0.27
+TH227,TH227,Malignant,ALK,Cobimetinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.051917579095107136,0.0976567914465,0.26,0.27
+TH227,TH227,Malignant,ALK,Binimetinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.05300781314428503,0.0982701352865065,0.26,0.27
+TH231,TH231,Malignant,ALK,Crizotinib (PF-02341066),ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.4394562977899617,0.2821463620578366,0.25,0.57
+TH231,TH231,Malignant,ALK,crizotinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.4419732084093806,0.2830757586604779,0.24,0.57
+TH231,TH231,Malignant,ALK,(S)-Crizotinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.4418844148435948,0.2827740625811418,0.24,0.57
+TH231,TH231,Malignant,ALK,Crizotinib (hydrochloride),ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.4405763424693453,0.2830433519269884,0.24,0.57
+TH231,TH231,Malignant,ALK,Entrectinib,ALK_ROS1_TKI,True,pooled_driver_state_class,100,140,0.4409555898226014,0.2830898770774907,0.26,0.57
+TH231,TH231,Malignant,ALK,Dabrafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.4413570704732819,0.4036212735243769,0.38,0.54
+TH231,TH231,Malignant,ALK,Vemurafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.4399172844222825,0.4036629124047163,0.37,0.54
+TH231,TH231,Malignant,ALK,Encorafenib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.43941353820948836,0.4024665392671962,0.38,0.54
+TH231,TH231,Malignant,ALK,Trametinib (GSK1120212),BRAF_MEK,False,pooled_driver_state_class,100,140,0.44402017639667424,0.4089954295526432,0.39,0.54
+TH231,TH231,Malignant,ALK,Trametinib (DMSO_TF solvate),BRAF_MEK,False,pooled_driver_state_class,100,140,0.44170192453462215,0.4051390045593206,0.38,0.54
+TH231,TH231,Malignant,ALK,Trametinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.441715257801576,0.4050510389276477,0.38,0.54
+TH231,TH231,Malignant,ALK,Cobimetinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.43923292664306174,0.4021448535010159,0.37,0.53
+TH231,TH231,Malignant,ALK,Binimetinib,BRAF_MEK,False,pooled_driver_state_class,100,140,0.4396225040989077,0.403217225407909,0.38,0.54
+TH248,TH248,EMT III,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,13,412,0.3220343237333469,0.3219599600919534,0.28,0.55
+TH248,TH248,EMT III,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,13,412,0.3202455097957912,0.3201715562790294,0.28,0.55
+TH248,TH248,EMT III,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,13,412,0.3213170853211019,0.3212463866075841,0.28,0.55
+TH248,TH248,EMT III,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,13,412,0.32260041710562687,0.3225266938190258,0.28,0.55
+TH248,TH248,EMT III,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,13,412,0.32091747099517065,0.3208414433869193,0.28,0.55
+TH248,TH248,EMT III,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,13,412,0.32224761683046327,0.322176353516619,0.29,0.55
+TH248,TH248,Hypoxia,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,12,77,0.3006617420785699,0.3001422428588675,0.28,0.65
+TH248,TH248,Hypoxia,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,12,77,0.30008918194523054,0.2995739458741294,0.28,0.64
+TH248,TH248,Hypoxia,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,12,77,0.30147032640902166,0.3009666103889212,0.28,0.64
+TH248,TH248,Hypoxia,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,12,77,0.3020353837650994,0.3015125740259468,0.28,0.64
+TH248,TH248,Hypoxia,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,12,77,0.30038997240625726,0.2998708711337296,0.28,0.65
+TH248,TH248,Hypoxia,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,12,77,0.30124756915967643,0.3007341402345261,0.28,0.65
+TH248,TH248,Interferon/MHC-II (I),EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,11,121,0.45337322611573844,0.4534376776270379,0.29,0.57
+TH248,TH248,Interferon/MHC-II (I),EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,11,121,0.45277767108159866,0.4528416439839585,0.28,0.57
+TH248,TH248,Interferon/MHC-II (I),EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,11,121,0.45481761654785224,0.4548782301757989,0.28,0.58
+TH248,TH248,Interferon/MHC-II (I),EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,11,121,0.4545553268145509,0.4546206269577391,0.28,0.57
+TH248,TH248,Interferon/MHC-II (I),EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,11,121,0.4528662332409312,0.4529333787360191,0.29,0.57
+TH248,TH248,Interferon/MHC-II (I),EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,11,121,0.453674151186777,0.4537389678233684,0.29,0.57
+TH248,TH248,MP41 (Unassigned),EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,8,23,0.5020761264575634,0.4963911890451116,0.21,0.66
+TH248,TH248,MP41 (Unassigned),EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,8,23,0.5033378736292864,0.4976318598139104,0.2,0.65
+TH248,TH248,MP41 (Unassigned),EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,8,23,0.5030152042421281,0.4971968973200042,0.19,0.66
+TH248,TH248,MP41 (Unassigned),EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,8,23,0.5026583725337548,0.496834166020202,0.2,0.66
+TH248,TH248,MP41 (Unassigned),EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,8,23,0.5016123161873219,0.4959498147930626,0.2,0.66
+TH248,TH248,MP41 (Unassigned),EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,8,23,0.5023625772243402,0.4966259478313193,0.2,0.66
+TH248,TH248,Malignant,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,0.48518850509658934,0.4853334749937408,0.29,0.62
+TH248,TH248,Malignant,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,70,180,0.4834683239047395,0.483612021825104,0.29,0.61
+TH248,TH248,Malignant,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,70,180,0.4807182626744275,0.4808625411458662,0.3,0.61
+TH248,TH248,Malignant,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,70,180,0.4831878046363183,0.4833338013493786,0.31,0.61
+TH248,TH248,Malignant,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,70,180,0.48707772024576107,0.4872205794571849,0.3,0.62
+TH248,TH248,Malignant,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,70,180,0.4844722152902687,0.4846151082411944,0.3,0.62
+TH248,TH248,Protein maturation,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,39,177,0.372737694444918,0.3725957464267415,0.27,0.62
+TH248,TH248,Protein maturation,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,39,177,0.3713156780263309,0.3711644342080846,0.27,0.62
+TH248,TH248,Protein maturation,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,39,177,0.3728615815412063,0.3727194688325609,0.27,0.61
+TH248,TH248,Protein maturation,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,39,177,0.37429321605292937,0.3741446038979392,0.27,0.62
+TH248,TH248,Protein maturation,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,39,177,0.37253638754721474,0.3723881142164713,0.26,0.62
+TH248,TH248,Protein maturation,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,39,177,0.37352262868702724,0.3733836208651457,0.27,0.62
+TH248,TH248,Respiration,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,12,22,0.5322376437922052,0.5318404558226596,0.35,0.73
+TH248,TH248,Respiration,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,12,22,0.5334789532930664,0.532964567167739,0.35,0.73
+TH248,TH248,Respiration,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,12,22,0.5341964834344765,0.5336467783383029,0.35,0.74
+TH248,TH248,Respiration,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,12,22,0.5332531229427105,0.5327668723372353,0.35,0.73
+TH248,TH248,Respiration,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,12,22,0.5323627082510826,0.5319730238978252,0.35,0.73
+TH248,TH248,Respiration,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,12,22,0.5325380080761126,0.5320965696672159,0.35,0.73
+TH248,TH248,Secreted II,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,8,61,0.4300428294152566,0.4300471889294835,0.25,0.62
+TH248,TH248,Secreted II,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,8,61,0.4297162561364775,0.4297193582235487,0.25,0.62
+TH248,TH248,Secreted II,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,8,61,0.4304695668090773,0.4304711265307788,0.25,0.62
+TH248,TH248,Secreted II,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,8,61,0.4310321484353331,0.4310349764734182,0.25,0.62
+TH248,TH248,Secreted II,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,8,61,0.43000176130427425,0.4300082671064957,0.24,0.62
+TH248,TH248,Secreted II,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,8,61,0.4306743465355902,0.4306790425517531,0.25,0.62
+TH248,TH248,Stress,EGFR,Osimertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,51,64,0.46620356607183566,0.4673136814575565,0.3,0.66
+TH248,TH248,Stress,EGFR,Erlotinib,EGFR_TKI,True,pooled_driver_state_class,51,64,0.4654609635817815,0.466562300047709,0.29,0.66
+TH248,TH248,Stress,EGFR,Gefitinib,EGFR_TKI,True,pooled_driver_state_class,51,64,0.46670349057437954,0.4677879309984187,0.3,0.66
+TH248,TH248,Stress,EGFR,Afatinib,EGFR_TKI,True,pooled_driver_state_class,51,64,0.46758841305523596,0.4686629913440179,0.3,0.66
+TH248,TH248,Stress,EGFR,Almonertinib (mesylate),EGFR_TKI,True,pooled_driver_state_class,51,64,0.46641539644589247,0.4675233393924136,0.3,0.66
+TH248,TH248,Stress,EGFR,Almonertinib (hydrochloride),EGFR_TKI,True,pooled_driver_state_class,51,64,0.46722186586644765,0.4683110210156886,0.29,0.66

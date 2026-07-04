@@ -1,0 +1,30 @@
+{
+  "tahoe_cells": 37648,
+  "tissue_train_control_cells": 633,
+  "tissue_inference_rows": 3,
+  "combined_shape": [
+    38284,
+    5000
+  ],
+  "drug_panel": [
+    {
+      "drug": "Osimertinib (mesylate)",
+      "tier": "tier1_tahoe_vocab"
+    },
+    {
+      "drug": "crizotinib",
+      "tier": "tier1_tahoe_vocab"
+    },
+    {
+      "drug": "(S)-Crizotinib",
+      "tier": "tier1_tahoe_vocab"
+    }
+  ],
+  "splits": {
+    "train": 34568,
+    "valid": 3713,
+    "ood": 3
+  },
+  "contexts": 22,
+  "leakage_non_tn_train_cells": 0
+}

@@ -1,0 +1,35 @@
+{
+  "tahoe_cells": 37648,
+  "sciplex_cells": 2000,
+  "tissue_train_control_cells": 633,
+  "tissue_inference_rows": 6,
+  "combined_shape": [
+    40287,
+    5000
+  ],
+  "drug_panel": [
+    {
+      "drug": "Osimertinib (mesylate)",
+      "drug_tier": "targeted_training_vocab",
+      "drug_target_class": "EGFR_TKI"
+    },
+    {
+      "drug": "Erlotinib",
+      "drug_tier": "targeted_training_vocab",
+      "drug_target_class": "EGFR_TKI"
+    },
+    {
+      "drug": "Gefitinib",
+      "drug_tier": "targeted_training_vocab",
+      "drug_target_class": "EGFR_TKI"
+    }
+  ],
+  "splits": {
+    "train": 36356,
+    "valid": 3925,
+    "ood": 6
+  },
+  "contexts": 22,
+  "cell_state_contexts": 29,
+  "leakage_non_tn_train_cells": 0
+}

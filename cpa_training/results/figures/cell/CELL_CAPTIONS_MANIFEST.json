@@ -1,0 +1,13 @@
+{
+  "cell_dir": "cpa_training/results/figures/cell",
+  "captions": [
+    "fig1_architecture_caption.md",
+    "maynard_lopo_tissue_validation_caption.md",
+    "maynard_scrna_story_caption.md",
+    "maynard_tissue_application_caption.md",
+    "maynard_tissue_v2_celltype_driver_caption.md",
+    "maynard_tissue_v2_celltype_driver_smoke_caption.md",
+    "sciplex_cell_figure_caption.md",
+    "tahoe15_cv_figure_caption.md"
+  ]
+}
