@@ -103,15 +103,15 @@ def panel_model(ax) -> None:
     ax.set_ylim(0, 1)
     ax.axis("off")
     ax.set_title("Mutation-aware chemCPA", fontsize=7, pad=4)
-    draw_box(ax, (0.05, 0.72), 0.28, 0.2, "Basal counts\nencoder → z_basal", OKABE_ITO["sky_blue"])
-    draw_box(ax, (0.37, 0.72), 0.28, 0.2, "MoLFormer\nSMILES + dose", OKABE_ITO["orange"])
-    draw_box(ax, (0.69, 0.72), 0.26, 0.2, "MutationEmbedding\ncontext / genotype", OKABE_ITO["green"])
-    draw_box(ax, (0.22, 0.38), 0.56, 0.18, "Latent composition + adversarial disentanglement", "#EEEEEE")
-    draw_box(ax, (0.28, 0.08), 0.44, 0.2, "NB decoder → predicted counts\nΔX = log1p(pred) − log1p(basal)", OKABE_ITO["blue"], edgecolor=OKABE_ITO["blue"])
-    arrow(ax, (0.19, 0.72), (0.35, 0.56))
-    arrow(ax, (0.51, 0.72), (0.50, 0.56))
-    arrow(ax, (0.82, 0.72), (0.65, 0.56))
-    arrow(ax, (0.50, 0.38), (0.50, 0.28))
+    draw_box(ax, (0.04, 0.70), 0.27, 0.22, "Basal counts\nencoder → z_basal", OKABE_ITO["sky_blue"])
+    draw_box(ax, (0.365, 0.70), 0.27, 0.22, "MoLFormer\nSMILES + dose", OKABE_ITO["orange"])
+    draw_box(ax, (0.69, 0.70), 0.27, 0.22, "MutationEmbedding\ncontext / genotype", OKABE_ITO["green"])
+    draw_box(ax, (0.18, 0.36), 0.64, 0.16, "Latent composition +\nadversarial disentanglement", "#EEEEEE", fontsize=6)
+    draw_box(ax, (0.24, 0.06), 0.52, 0.22, "NB decoder → predicted counts\nΔX = log1p(pred) − log1p(basal)", OKABE_ITO["blue"], edgecolor=OKABE_ITO["blue"])
+    arrow(ax, (0.17, 0.70), (0.34, 0.52))
+    arrow(ax, (0.50, 0.70), (0.50, 0.52))
+    arrow(ax, (0.83, 0.70), (0.66, 0.52))
+    arrow(ax, (0.50, 0.36), (0.50, 0.28))
 
 
 def panel_eval(ax) -> None:
@@ -132,13 +132,13 @@ def panel_eval(ax) -> None:
 
 def build_figure(nums: dict):
     set_cell_style()
-    fig, axes = plt.subplots(1, 3, figsize=cell_figsize("full", height_mm=62))
+    fig, axes = plt.subplots(1, 3, figsize=cell_figsize("full", height_mm=72))
     panel_data(axes[0], nums)
     panel_model(axes[1])
     panel_eval(axes[2])
     for ax, label in zip(axes, "ABC"):
-        panel_label(ax, label, x=-0.08, y=1.08)
-    fig.subplots_adjust(wspace=0.35)
+        panel_label(ax, label, x=-0.10, y=1.06)
+    fig.subplots_adjust(wspace=0.42, left=0.04, right=0.98)
     return fig
 
 

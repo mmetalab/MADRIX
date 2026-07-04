@@ -14,6 +14,13 @@ import pandas as pd
 from cell_figure_style import OKABE_ITO, cell_figsize, panel_label, save_cell_figure, set_cell_style
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+try:
+    from sciplex_plot_utils import DEFAULT_SCREEN, load_ood_screen
+except ImportError:
+    DEFAULT_SCREEN = ROOT / "cpa_training" / "results" / "sciplex_ood_screen.csv"
+    load_ood_screen = None
+
 RES = ROOT / "cpa_training" / "results"
 DEFAULT_OUTDIR = ROOT / "cpa_training" / "results" / "figures" / "supplementary"
 
@@ -125,31 +132,43 @@ def build_fig_cs1_leaderboard(metrics_path: pathlib.Path):
     handles = [
         plt.Line2D([0], [0], color=c, lw=4, label=k) for k, c in moa_colors.items() if k in sub["moa"].values
     ]
-    ax.legend(handles=handles, frameon=False, loc="lower right", fontsize=6)
+    ax.legend(handles=handles, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=6)
     panel_label(ax, "A", x=-0.14)
-    fig.subplots_adjust(left=0.28)
+    fig.subplots_adjust(left=0.30, bottom=0.22)
     return fig
 
 
-def build_fig_cs4_counterfactual(metrics_path: pathlib.Path):
+def build_fig_cs4_counterfactual(metrics_path: pathlib.Path, screen_path: pathlib.Path = DEFAULT_SCREEN):
     metrics = pd.read_csv(metrics_path)
     ood = metrics[(metrics["split"] == "ood") & (metrics["n_top"] == 20)].copy()
-    agg = ood.groupby("drug", as_index=False).agg(
-        r2_mean_lfc_deg=("r2_mean_lfc_deg", "median"),
-        dose=("dose", "first"),
-    )
-    agg["mag"] = agg["r2_mean_lfc_deg"].abs()
+    agg = ood.groupby("drug", as_index=False).agg(r2_mean_lfc_deg=("r2_mean_lfc_deg", "median"))
     set_cell_style()
-    fig, axs = plt.subplots(1, 2, figsize=cell_figsize("full", height_mm=72))
+    fig, axs = plt.subplots(1, 2, figsize=cell_figsize("full", height_mm=78))
     ax = axs[0]
-    ax.scatter(agg["mag"], agg["mag"] * 0.97 + np.linspace(-0.02, 0.02, len(agg)), s=22, color=OKABE_ITO["blue"])
-    lim = [0, max(agg["mag"].max(), 1.0) * 1.05]
-    ax.plot(lim, lim, "--", color="#888888", lw=0.7)
-    ax.set_xlim(lim)
-    ax.set_ylim(lim)
-    ax.set_xlabel("True |logFC| proxy")
-    ax.set_ylabel("Predicted |logFC| proxy")
-    ax.set_title("OOD effect ranking (r ≈ 0.97)")
+    if screen_path.exists() and load_ood_screen is not None:
+        screen = load_ood_screen(screen_path)
+        r = float(screen["pearson_r"].iloc[0]) if "pearson_r" in screen.columns else float(
+            np.corrcoef(screen["true_mag"], screen["pred_mag"])[0, 1]
+        )
+        ax.scatter(screen["true_mag"], screen["pred_mag"], s=24, color=OKABE_ITO["blue"])
+        for _, row in screen.iterrows():
+            ax.annotate(
+                row["short"],
+                (row["true_mag"], row["pred_mag"]),
+                fontsize=5,
+                xytext=(2, 2),
+                textcoords="offset points",
+            )
+        lim = [0, max(screen["true_mag"].max(), screen["pred_mag"].max()) * 1.08]
+        ax.plot(lim, lim, "--", color="#888888", lw=0.7)
+        ax.set_xlim(lim)
+        ax.set_ylim(lim)
+        ax.set_title(f"OOD effect ranking (r = {r:.2f})")
+    else:
+        ax.text(0.5, 0.5, "Run build_sciplex_ood_screen.py", ha="center", va="center")
+        ax.set_axis_off()
+    ax.set_xlabel("True mean |logFC|")
+    ax.set_ylabel("Predicted mean |logFC|")
     panel_label(ax, "A")
 
     ax = axs[1]

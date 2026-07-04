@@ -66,6 +66,9 @@ def main() -> None:
         run("build_cell_figure_captions.py", "--cell-dir", str(args.cell_dir))
 
     if not args.skip_supplementary:
+        screen_csv = CPA / "results" / "sciplex_ood_screen.csv"
+        if not screen_csv.exists():
+            run("build_sciplex_ood_screen.py")
         run("build_supplementary_figures.py")
         run("reorganize_figure_exports.py")
 

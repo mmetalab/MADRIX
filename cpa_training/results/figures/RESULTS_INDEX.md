@@ -2,7 +2,7 @@
 
 Figures are grouped by role. **Main manuscript** exports live in [`cell/`](cell/); **supplementary** Cell-width re-exports in [`supplementary/`](supplementary/); **legacy** notebook originals in [`legacy/`](legacy/).
 
-Plan: [`../../RESULTS_PLAN.md`](../../RESULTS_PLAN.md). Narrative: [`../../TAHOE_RESULTS_PACK.md`](../../TAHOE_RESULTS_PACK.md).
+Plan: [`../../RESULTS_PLAN.md`](../../RESULTS_PLAN.md). **Project report:** [`../../PROJECT_REPORT.md`](../../PROJECT_REPORT.md).
 
 ## Main manuscript (`cell/`)
 
