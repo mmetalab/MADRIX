@@ -21,6 +21,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--skip-validation", action="store_true", help="Skip LOPO/CV report rebuilds")
     p.add_argument("--skip-figures", action="store_true")
     p.add_argument("--skip-captions", action="store_true")
+    p.add_argument("--skip-supplementary", action="store_true")
     return p.parse_args()
 
 
@@ -63,6 +64,10 @@ def main() -> None:
 
     if not args.skip_captions:
         run("build_cell_figure_captions.py", "--cell-dir", str(args.cell_dir))
+
+    if not args.skip_supplementary:
+        run("build_supplementary_figures.py")
+        run("reorganize_figure_exports.py")
 
     figures = sorted(p.name for p in args.cell_dir.glob("*.pdf"))
     captions = sorted(p.name for p in args.cell_dir.glob("*_caption.md"))

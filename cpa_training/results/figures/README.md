@@ -1,60 +1,54 @@
 # Results figures — modeling provenance
 
-This folder contains the **modeling/evaluation** figures for the two in-scope datasets:
+This folder is organized into four tiers:
 
-- **sci-Plex 3 A549** — chemical axis, OOD-drug and dose-response evaluation.
-- **Tahoe-100M lung** — genotypic/cross-line axis, held-out-line, per-line, and few-shot mutation-aware transfer.
+| Directory | Purpose |
+|-----------|---------|
+| [`cell/`](cell/) | **Main manuscript** figures (6 Cell-width exports) |
+| [`supplementary/`](supplementary/) | **Supplementary** figures re-exported at Cell dimensions from CSV tables |
+| [`legacy/`](legacy/) | Original notebook exports (archived; pre-Cell sizing) |
+| [`dev/`](dev/) | Smoke-test and superseded dev builds |
 
-For the complete grouped index, use [`RESULTS_INDEX.md`](RESULTS_INDEX.md). Data-exploration figures live separately in [`../../../datasets/exploration/`](../../../datasets/exploration/).
+Full index: [`RESULTS_INDEX.md`](RESULTS_INDEX.md). Cell manuscript map: [`../../RESULTS_SECTIONS_CELL.md`](../../RESULTS_SECTIONS_CELL.md).
+
+## Build commands
+
+```bash
+# Main manuscript figures (cell/)
+python cpa_training/build_cell_figures.py
+
+# Supplementary re-exports + folder cleanup
+python cpa_training/build_supplementary_figures.py
+python cpa_training/reorganize_figure_exports.py
+
+# Full bundle
+python cpa_training/build_manuscript_assets.py
+```
 
 ## sci-Plex 3 A549 — chemical axis
 
-Dataset: `datasets/sciplex3_a549_cpa.h5ad` — 243,373 cells x 5,000 HVG, raw counts, A549 only.
-
-Model: chemCPA with NB decoder, MoLFormer 768-d drug embeddings, no cell-line covariate.
-
-Checkpoint: `lightning_logs/sciplex3_a549_molformer`, early-stopped at epoch 119.
+Dataset: `datasets/sciplex3_a549_cpa.h5ad` — 243,373 cells × 5,000 HVG, A549 only.
 
 Headline:
-- Validation R²(mean) = 0.87; DEG R²(mean) median 0.98-0.99 across splits.
-- Held-out-drug OOD logFC R² median = +0.56.
-- Givinostat OOD HDAC-i logFC R² = 0.86; Trametinib OOD MEK-i logFC R² = -0.28.
-- In-silico OOD-drug effect ranking r = 0.97.
+- Held-out-drug OOD logFC R² median = **+0.56**
+- Givinostat OOD HDAC-i logFC R² = **0.86**; Trametinib OOD MEK-i logFC R² = **−0.28**
+- In-silico OOD-drug effect ranking r = **0.97**
 
-Figures:
-- `fig1_train_dynamics`
-- `fig2_eval_accuracy`
-- `fig3_eval_latent`
-- `fig_cs1_leaderboard`
-- `fig_cs2_givinostat_hdac`
-- `fig_cs3_trametinib_kras`
-- `fig_cs4_counterfactual`
-
-Metrics: `../metrics.csv`.
+Main figure: `cell/sciplex_cell_figure`. Legacy/supplementary: `fig2_eval_accuracy`, `fig_cs1_leaderboard`, `fig_cs4_counterfactual` (in `legacy/` or `supplementary/`).
 
 ## Tahoe-100M lung — genotypic and cross-line axis
 
-Dataset: `datasets/tahoe_lung_full.h5ad` — 40,707 cells x 5,000 HVG, 15 lung lines, 379 drugs, 516 DMSO controls, 30-driver mutation vector.
-
-Model family: chemCPA with MoLFormer drug embeddings; genotype variants include no covariate, k-means mutation cluster, and continuous `MutationEmbedding`.
+Dataset: `datasets/tahoe_lung_full.h5ad` — 40,707 cells, 15 lung lines.
 
 Headline:
-- Zero-shot held-out A549: genotype conditioning hurts effect prediction at 15 lines.
-- Per-line OOD-drug models: chemical axis works when the target line is seen.
-- Few-shot cross-line transfer: mutation-aware conditioning beats a free line embedding on 71% of conditions, with response-landscape line recovery of 82%.
+- Per-line OOD-drug: 10/14 lines positive median logFC R²
+- Single-source transfer: off-diagonal logFC R² near zero
+- Few-shot mutation-aware CV: mutation beats free on **58.2%** of conditions
 
-Figures:
-- `fig_tahoe_T1_overview`
-- `fig_tahoe_T2_training`
-- `fig_phase2b_continuous_a549`
-- `fig_tahoe_T3_perline`
-- `fig_M1_transfer_matrix`
-- `fig_M2_fewshot_mutation`
-- `fig_M3_response_landscape`
-- `fig_phase2_mutaware_a549` is superseded thin-data history, kept for provenance.
+Main figure: `cell/tahoe15_cv_figure`. Supplementary: `fig_tahoe_T3_perline`, `fig_M1_transfer_matrix`, `fig_M2_fewshot_mutation`.
 
-Metrics: `../phase2b_a549.csv`, `../perline_ood_drug.csv`, `../transfer_matrix.csv`, `../phase2_fewshot.csv`, `../m3_deltaX.npz`.
+## Maynard tissue — LOPO application
 
-## Current frame
+Main figures: `cell/maynard_scrna_story`, `cell/maynard_lopo_tissue_validation`, `cell/maynard_tissue_v2_celltype_driver`.
 
-The current project frame is: **chemical OOD works on sci-Plex; Tahoe-15 is the active mutation-aware development scope; zero-shot genotype synthesis is weak; few-shot mutation-aware cross-line transfer is the promising regime; the next work is all-target Tahoe-15 cross-validation plus richer genotype features.**
+LOPO pooled Pearson ΔX **0.37**; EMT program r ≈ **0.83**.

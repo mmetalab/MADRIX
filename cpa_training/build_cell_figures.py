@@ -19,7 +19,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--skip-maynard-v2", action="store_true")
     p.add_argument("--skip-maynard-story", action="store_true")
     p.add_argument("--skip-maynard-lopo", action="store_true")
-    p.add_argument("--skip-maynard-v1", action="store_true")
+    p.add_argument("--include-maynard-v1", action="store_true", help="Also export legacy V1 tissue figure to cell/")
     p.add_argument("--skip-fig1", action="store_true")
     p.add_argument("--skip-sciplex", action="store_true")
     return p.parse_args()
@@ -63,7 +63,7 @@ def main() -> None:
             "--outdir",
             str(args.outdir),
         )
-    if not args.skip_maynard_v1:
+    if args.include_maynard_v1:
         run_script(
             "plot_maynard_tissue_figures.py",
             "--outdir",
@@ -71,7 +71,15 @@ def main() -> None:
         )
 
     index_path = ROOT / "cpa_training" / "results" / "figures" / "cell" / "CELL_FIGURES_MANIFEST.md"
-    stems = sorted(p.stem for p in args.outdir.glob("*.pdf"))
+    main_stems = [
+        "fig1_architecture",
+        "sciplex_cell_figure",
+        "tahoe15_cv_figure",
+        "maynard_scrna_story",
+        "maynard_lopo_tissue_validation",
+        "maynard_tissue_v2_celltype_driver",
+    ]
+    stems = [s for s in main_stems if (args.outdir / f"{s}.pdf").exists()]
     lines = [
         "# Cell figure export manifest",
         "",
