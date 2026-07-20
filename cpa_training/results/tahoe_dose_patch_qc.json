@@ -1,8 +1,0 @@
-{
-  "input": "/Users/cheng.wang/Documents/GitHub/cpa/datasets/tahoe_lung_full.h5ad",
-  "output": "/Users/cheng.wang/Documents/GitHub/cpa/datasets/tahoe_lung_full.h5ad",
-  "source": "tahoebio/Tahoe-100M sample_metadata",
-  "nonzero_fraction": 0.9873240474611247,
-  "unique_plate_drug_pairs": 1129,
-  "median_dose_uM_nonzero": 0.05
-}

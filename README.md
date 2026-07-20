@@ -1,133 +1,76 @@
-#  CPA - Compositional Perturbation Autoencoder 
-[![PyPI version](https://badge.fury.io/py/cpa-tools.svg)](https://badge.fury.io/py/cpa-tools) [![Documentation Status](https://readthedocs.org/projects/cpa-tools/badge/?version=latest)](https://cpa-tools.readthedocs.io/en/latest/?badge=latest) [![Downloads](https://static.pepy.tech/badge/cpa-tools)](https://pepy.tech/project/cpa-tools)
+# MADRIX
 
-## What is CPA?
+**Mutational-Aware Drug Response Inference for transcriptomic eXpression**
 
-![Alt text](https://user-images.githubusercontent.com/33202701/156530222-c61e5982-d063-461c-b66e-c4591d2d0de4.png?raw=true "Title")
+MADRIX is a mutation-aware generative modeling project for predicting drug-induced transcriptional responses across lung-cancer mutational backgrounds.
 
-`CPA` is a framework to learn the effects of perturbations at the single-cell level. CPA encodes and learns phenotypic drug responses across different cell types, doses, and combinations. CPA allows:
+## Introduction
 
-* Out-of-distribution predictions of unseen drug and gene combinations at various doses and among different cell types.
-* Learn interpretable drug and cell-type latent spaces.
-* Estimate the dose-response curve for each perturbation and their combinations.
-* Transfer pertubration effects from on cell-type to an unseen cell-type.
-* Enable batch effect removal on a latent space and also gene expression space.
+Lung cancer remains the leading cause of cancer-related deaths worldwide, accounting for nearly 2.5 million new cases and 1.8 million deaths annually. This persistent lethality is partly driven by substantial molecular and phenotypic heterogeneity across patients. Recurrent driver and co-occurring alterations, including mutations in *KRAS*, *EGFR*, *KEAP1* and other oncogenic or tumor-suppressive genes, define molecularly distinct subtypes of lung cancer with divergent therapeutic vulnerabilities, resistance mechanisms, and clinical outcomes. Oncogenic mutations reshape transcriptional programs, signaling pathway dependencies, and adaptive resistance networks, meaning that the same compound may induce distinct phenotypic consequences across different mutational backgrounds. Therefore, there is a growing need for mutation-aware phenotypic drug discovery strategies that can connect genetic context with drug-induced transcriptional responses.
 
+Transcriptome-guided phenotypic drug discovery provides a promising framework for this challenge. By measuring or predicting whole-profile gene expression changes after perturbation, this approach can identify compounds that shift tumor cells toward desired therapeutic states, such as growth suppression, pathway inhibition, or reversal of malignant transcriptional programs. However, exhaustive experimental profiling of lung cancer cell lines across all combinations of drugs, doses, exposure times, and mutation backgrounds remains impractical. Computational perturbation modeling, as a result, has emerged as an effective tool. By analyzing genetic perturbation data from large-scale biological datasets, researchers are able to create models that can characterize drug–gene interactions and predict patient responses. This allows specific compounds to be prioritized for experimental validation or repurposed for alternative uses, potentially saving decades of research and billions of dollars. Lung cancer is particularly suited for this method due to its diverse mutations and highly variable patient outcomes.
 
-## Installation
+Recent deep-learning approaches, including the compositional perturbation autoencoder (CPA), chemCPA, and PRnet, have demonstrated the potential to predict drug-induced transcriptional responses under different cellular contexts, dosages, or even unseen chemical perturbations. CPA models transcriptional responses across perturbations and covariates such as dose, time, and cell type, whereas chemCPA extends this idea toward unseen compounds using chemical representations. PRnet further highlights the feasibility of predicting transcriptional responses to novel chemical perturbations at bulk and single-cell levels. Although pharmacogenomic studies have established strong links between cancer genomic alterations and drug sensitivity, most existing models predict scalar drug response endpoints such as IC₅₀ or AUC rather than mutation-conditioned transcriptional phenotypes after perturbation. In parallel, recent perturbation prediction models such as CPA and chemCPA have enabled *in silico* prediction of drug-induced gene expression responses across cell types, doses and compounds, but they are not specifically designed to model how lung cancer driver mutations reshape drug-induced transcriptional states. This leaves a critical gap for mutation-aware phenotypic drug discovery in lung cancer.
 
+In this study, we developed **MADRIX**, a mutation-aware generative model that predicts drug response given different mutation status.
 
+## Repository layout
 
-### Installing CPA
-You can install CPA using pip and also directly from the github to access latest development version. 
-See detailed instructions [here](https://cpa-tools.readthedocs.io/en/latest/installation.html). 
+| Path | Role |
+|---|---|
+| [`madrix/`](madrix/) | Research code: training, evaluation, mutation embedding, manuscript figures |
+| [`cpa/`](cpa/) | Vendored upstream [CPA](https://github.com/theislab/cpa) library (`import cpa`); MADRIX builds on CPA |
+| [`exploration/`](exploration/) | Data-exploration figure reproduction (E1–E3) |
+| [`datasets/`](datasets/) | Local AnnData / drug features (**not uploaded**; see `.gitignore`) |
+| [`docs/`](docs/) | Tutorials and notes; upstream CPA docs retained under `docs/` |
 
-## How to use CPA
-Several tutorials are available [here](https://cpa-tools.readthedocs.io/en/latest/tutorials/index.html) to get you started with CPA.
-The following table contains the list of tutorials:
+## Getting started
 
-|Description | Link |
-| --- | --- |
-| Predicting combinatorial drug perturbations | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theislab/cpa/blob/master/docs/tutorials/combosciplex.ipynb) - [![Open In Documentation](https://img.shields.io/badge/docs-blue)](https://cpa-tools.readthedocs.io/en/latest/tutorials/combosciplex.html) |
-| Predicting unseen perturbations uisng external embeddings enabling the model to predict unseen reponses to unseen drugs| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theislab/cpa/blob/master/docs/tutorials/combosciplex_Rdkit_embeddings.ipynb) - [![Open In Documentation](https://img.shields.io/badge/docs-blue)](https://cpa-tools.readthedocs.io/en/latest/tutorials/combosciplex_Rdkit_embeddings.html) |
-|Predicting combinatorial CRISPR perturbations| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theislab/cpa/blob/master/docs/tutorials/Norman.ipynb) - [![Open In Documentation](https://img.shields.io/badge/docs-blue)](https://cpa-tools.readthedocs.io/en/latest/tutorials/Norman.html) |
-|Context transfer (i.e. predict the effect of a perturbation (e.g. disease) on unseen cell types or transfer perturbation effects from one context to another) demo on IFN-β scRNA perturbation dataset | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theislab/cpa/blob/master/docs/tutorials/Kang.ipynb) - [![Open In Documentation](https://img.shields.io/badge/docs-blue)](https://cpa-tools.readthedocs.io/en/latest/tutorials/Kang.html) |
-|Batch effect removal in gene expression and latent space| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/theislab/cpa/blob/master/docs/tutorials/Batch_correction_in_expression_space.ipynb) - [![Open In Documentation](https://img.shields.io/badge/docs-blue)](https://cpa-tools.readthedocs.io/en/latest/tutorials/Batch_correction_in_expression_space.html) |
+- **Project status:** [`madrix/PROJECT_STATUS.md`](madrix/PROJECT_STATUS.md)
+- **Progress log:** [`madrix/PROJECT_LOG.md`](madrix/PROJECT_LOG.md)
+- **Exploration figures:** [`exploration/README.md`](exploration/README.md)
 
-How to optmize CPA hyperparamters for your data
------------------------------------------------
-We provide an example script to use the built-in hyperparameter optimization function in CPA (based on scvi-tools hyperparam optimizer). You can find the script at `examples/tune_script.py`.
+Rebuild exploration figures (requires local datasets):
 
-After the hyperparameter optimization using tune_script.py is done, `result_grid.pkl` is saved in your current directory using the `pickle` library. You can load the results using the following code:
-
-```python
-import pickle
-with open('result_grid.pkl', 'rb') as f:
-    result_grid = pickle.load(f)
+```bash
+python exploration/build_all.py
 ```
-From here, you can follow the instructions in the [Ray Documentations](https://docs.ray.io/en/latest/tune/examples/tune_analyze_results.html#experiment-level-analysis-working-with-resultgrid) to analyze the run, and choose the best hyperparameters for your data.
 
-You can also use the integration with wandb to log the hyperparameter optimization results. You can find the script at `examples/tune_script_wandb.py`. --> `use_wandb=True`
+Browse data-exploration paths and figures:
 
-Everything is based on [Ray Tune](https://ray.io/). You can find more information about the hyperparameter optimization in the [Ray Tune Documentations](https://docs.ray.io/en/latest/tune/index.html).
+```bash
+jupyter notebook exploration/visualize_exploration.ipynb
+```
 
-The tuner is adapted and adjusted from scvi-tools v1.2.0 (unreleased) [release notes](https://docs.scvi-tools.org/en/stable/release_notes/index.html)
+Rebuild modeling summary and browse evaluation metrics + manuscript figures:
 
+```bash
+python madrix/build_modeling_summary.py
+jupyter notebook madrix/visualize_modeling_results.ipynb
+```
 
-Datasets and Pre-trained models
--------------------------------
-Datasets and pre-trained models are available [here](https://drive.google.com/drive/folders/1yFB0gBr72_KLLp1asojxTgTqgz6cwpju?usp=drive_link).
+Install the vendored CPA package in editable mode (same env as training):
 
+```bash
+pip install -e .
+```
 
-Recepie for Pre-processing a custom scRNAseq perturbation dataset
------------------------------------------------------------------
-If you have access to you raw data, you can do the following steps to pre-process your dataset. A raw dataset should be a [scanpy](https://scanpy.readthedocs.io/en/stable/) object containing raw counts and available required metadata (i.e. perturbation, dosage, etc.).
+## Data note
 
-Pre-processing steps
---------------------
-0. Check for required information in cell metadata:
-    a) Perturbation information should be in `adata.obs`.
-    b) Dosage information should be in `adata.obs`. In cases like CRISPR gene knockouts, disease states, time perturbations, etc, you can create & add a dummy dosage in your `adata.obs`. For example:
-    ```python
-        adata.obs['dosage'] = adata.obs['perturbation'].astype(str).apply(lambda x: '+'.join(['1.0' for _ in x.split('+')])).values
-    ```
-    c) [If available] Cell type information should be in `adata.obs`.
-    d) [**Multi-batch** integration] Batch information should be in `adata.obs`.
+Large files (`.h5ad`, checkpoints, caches) are gitignored. Expected local inputs are summarized in [`datasets/README.md`](datasets/README.md).
 
-1. Filter out cells with low number of counts (`sc.pp.filter_cells`). For example:
-    ```python
-    sc.pp.filter_cells(adata, min_counts=100)
-    ```
+## Upstream CPA
 
-    [optional]
-    ```python
-    sc.pp.filter_genes(adata, min_counts=5)
-    ```
-    
-2. Save the raw counts in `adata.layers['counts']`.
-    ```python
-    adata.layers['counts'] = adata.X.copy()
-    ```
-3. Normalize the counts (`sc.pp.normalize_total`).
-    ```python
-    sc.pp.normalize_total(adata, target_sum=1e4, exclude_highly_expressed=True)
-    ```
-4. Log transform the normalized counts (`sc.pp.log1p`).
-    ```python
-    sc.pp.log1p(adata)
-    ```
-5. Highly variable genes selection:
-    There are two options:
-        1. Use the `sc.pp.highly_variable_genes` function to select highly variable genes.
-        ```python
-            sc.pp.highly_variable_genes(adata, n_top_genes=5000, subset=True)
-        ```
-        2. (**Highly Recommended** specially for **Multi-batch** integration scenarios) Use scIB's [highly variable genes selection](https://scib.readthedocs.io/en/latest/api/scib.preprocessing.hvg_batch.html#scib.preprocessing.hvg_batch) function to select highly variable genes. This function is more robust to batch effects and can be used to select highly variable genes across multiple datasets.
-        ```python
-            import scIB
-            adata_hvg = scIB.pp.hvg_batch(adata, batch_key='batch', n_top_genes=5000, copy=True)
-        ```
+MADRIX uses the Compositional Perturbation Autoencoder as its modeling backbone. Upstream install/tutorials: [`docs/upstream_cpa.md`](docs/upstream_cpa.md).
 
+If CPA is helpful in your research, please cite:
 
-Congrats! Now you're dataset is ready to be used with CPA. Don't forget to save your pre-processed dataset using `adata.write_h5ad` function.
-
-
-Support and contribute
--------------------------------
-If you have a question or new architecture or a model that could be integrated into our pipeline, you can
-post an [issue](https://github.com/theislab/cpa/issues/new)
-
-Reference
--------------------------------
-If CPA is helpful in your research, please consider citing the  [Lotfollahi et al. 2023](https://www.embopress.org/doi/full/10.15252/msb.202211517)
-
-
-    @article{lotfollahi2023predicting,
-        title={Predicting cellular responses to complex perturbations in high-throughput screens},
-        author={Lotfollahi, Mohammad and Klimovskaia Susmelj, Anna and De Donno, Carlo and Hetzel, Leon and Ji, Yuge and Ibarra, Ignacio L and Srivatsan, Sanjay R and Naghipourfar, Mohsen and Daza, Riza M and 
-        Martin, Beth and others},
-        journal={Molecular Systems Biology},
-        pages={e11517},
-        year={2023}
-    }
-
+```bibtex
+@article{lotfollahi2023predicting,
+  title={Predicting cellular responses to complex perturbations in high-throughput screens},
+  author={Lotfollahi, Mohammad and Klimovskaia Susmelj, Anna and De Donno, Carlo and Hetzel, Leon and Ji, Yuge and Ibarra, Ignacio L and Srivatsan, Sanjay R and Naghipourfar, Mohsen and Daza, Riza M and Martin, Beth and others},
+  journal={Molecular Systems Biology},
+  pages={e11517},
+  year={2023}
+}
+```

@@ -28,8 +28,6 @@ share/python-wheels/
 MANIFEST
 
 # PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
 
@@ -43,7 +41,6 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
-.cache
 nosetests.xml
 coverage.xml
 *.cover
@@ -84,23 +81,6 @@ ipython_config.py
 # pyenv
 .python-version
 
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
 # Environments
 .env
 .venv
@@ -110,26 +90,86 @@ ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
+# Spyder / Rope
 .spyderproject
 .spyproject
-
-# Rope project settings
 .ropeproject
 
-# mkdocs documentation
+# mkdocs
 /site
 
-# mypy
+# mypy / pyre
 .mypy_cache/
 .dmypy.json
 dmypy.json
-
-# Pyre type checker
 .pyre/
 
-# Datasets (large data files — not uploaded to GitHub)
-datasets/
+# IDE / editor
+.cursor/
 
-# PyTorch Lightning training logs and checkpoints
-lightning_logs/
+# ---------------------------------------------------------------------------
+# MADRIX: large local artifacts — do not upload to GitHub
+# ---------------------------------------------------------------------------
+
+# Large dataset subtrees (local only — see datasets/README.md)
+/datasets/tahoe_shards/
+/datasets/tissue_maynard/
+/datasets/drug_features/
+
+# Raw / prep binaries directly under datasets/
+/datasets/*.h5ad
+/datasets/*.h5
+/datasets/*.hdf5
+
+# Exploration figure binaries (canonical exports live in madrix/results/)
+/datasets/exploration/**/*.pdf
+/datasets/exploration/**/*.png
+/datasets/exploration/**/*.tiff
+/datasets/exploration/**/*.tif
+/datasets/exploration/primary/*.pdf
+/datasets/exploration/primary/*.png
+
+# External reference downloads
+references/
+
+# Training logs / checkpoints
+/lightning_logs/
+**/checkpoints/
+
+# Large binary / array formats anywhere in the repo
+*.h5ad
+*.h5
+*.hdf5
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.npz.gz
+*.parquet
+*.feather
+*.zarr
+*.zip
+*.tar
+*.tar.gz
+
+# Embedding / model caches
+**/molformer_*_cache.npz
+**/*_cache.npz
+
+# ML / HuggingFace caches (not .cache alone — conflicts with pytest .cache above)
+**/.cache/huggingface/
+
+# Local/generated training artifacts
+.DS_Store
+/CPA_info.json
+/history.csv
+/model.pt
+
+# Development smoke outputs
+/madrix/results/tissue_maynard_smoke*/
+/madrix/results/tissue_maynard_v2_smoke*/
+/madrix/results/*_smoke.csv
+/madrix/results/molformer_tissue_maynard_v2_smoke_cache.npz
+/madrix/results/figures/dev/
+/madrix/results/figures/legacy/
+/madrix/results/figures/cell/

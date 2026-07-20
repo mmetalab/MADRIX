@@ -1,0 +1,24 @@
+{
+  "raw": "/Users/cheng.wang/Documents/GitHub/MADRIX/datasets/SrivatsanTrapnell2020_sciplex3.h5ad",
+  "ready_smiles_source": "/Users/cheng.wang/Documents/GitHub/MADRIX/datasets/sciplex3_a549_cpa.h5ad",
+  "tahoe": "/Users/cheng.wang/Documents/GitHub/MADRIX/datasets/tahoe_lung_full.h5ad",
+  "output": "/Users/cheng.wang/Documents/GitHub/MADRIX/datasets/sciplex3_a549_tahoe5000_cpa.h5ad",
+  "cell_line": "A549",
+  "selected_cells": 243373,
+  "dropped_missing_smiles": 908,
+  "raw_genes": 110983,
+  "tahoe_genes": 5000,
+  "matched_genes": 4586,
+  "matched_by": {
+    "ensembl": 4582,
+    "symbol": 4
+  },
+  "split_counts": {
+    "train": 219622,
+    "valid": 23751
+  },
+  "dose_range": [
+    0.0,
+    1.0
+  ]
+}

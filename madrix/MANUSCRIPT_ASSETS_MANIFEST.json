@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-07-08T03:47:00.475327+00:00",
+  "main_figure_dir": "madrix/results/figures/main",
+  "figures_pdf": [
+    "sec0_architecture.pdf",
+    "sec1_sciplex_chemistry.pdf",
+    "sec2_tahoe_genotype.pdf",
+    "sec3a_maynard_cohort.pdf",
+    "sec3b_maynard_lopo.pdf",
+    "sec3c_maynard_driver.pdf"
+  ],
+  "captions_md": [
+    "sec0_architecture_caption.md",
+    "sec1_sciplex_chemistry_caption.md",
+    "sec2_tahoe_genotype_caption.md",
+    "sec3a_maynard_cohort_caption.md",
+    "sec3b_maynard_lopo_caption.md",
+    "sec3c_maynard_driver_caption.md"
+  ],
+  "key_csvs": [
+    "results/metrics.csv",
+    "results/tahoe15_fewshot_cv.csv",
+    "results/tissue_maynard_lopo/lopo_cv_summary.csv",
+    "results/tissue_maynard_lopo/lopo_state_validation.csv",
+    "results/tissue_maynard_lopo/lopo_biological_gene_programs.csv"
+  ],
+  "manuscript_text": [
+    "MANUSCRIPT_RESULTS_DRAFT.md",
+    "RESULTS_SECTIONS_CELL.md",
+    "SUPPLEMENTARY_FIGURES_CELL.md"
+  ],
+  "quantitative_claims": {
+    "sci_plex_ood_logfc_median": "0.5599",
+    "givinostat_10uM_ood_logfc_r2": "0.8617",
+    "pracinostat_10uM_ood_logfc_r2": "0.9630",
+    "dacinostat_10uM_ood_logfc_r2": "0.9333",
+    "ood_effect_magnitude_pearson_r": "0.9668",
+    "tahoe_mutation_win_rate": "58.2%",
+    "tahoe_paired_comparisons": 1460,
+    "tahoe_median_delta_r2_logfc": "0.1498",
+    "lopo_pooled_pearson_deltaX": "0.3732",
+    "pooled_training_pearson_deltaX": "0.1597",
+    "lopo_strict_th226_osimertinib_pearson": "0.4155",
+    "emt_program_pred_obs_r_driver_matched": "0.8247",
+    "th248_respiration_best_pearson": "0.5342"
+  }
+}

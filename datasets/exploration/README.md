@@ -1,6 +1,9 @@
 # Data exploration — sci-Plex 3 + Tahoe-100M
 
-Reproducible Cell-style exploration figures for the two in-scope datasets. All figures built from source data via scripts in `cpa_training/`.
+> **Status note (2026-07-13).** Story-critical figures live in [`primary/`](primary/).
+> Reproduction code lives in [`../../exploration/`](../../exploration/).
+
+Reproducible Nature-layout exploration figures for the two in-scope datasets.
 
 ## Datasets
 
@@ -10,40 +13,47 @@ Reproducible Cell-style exploration figures for the two in-scope datasets. All f
 | genes (HVG) | 5,000 | 5,000 |
 | cell lines | 1 (A549) | 15 lung lines |
 | drugs | 188 | 379 |
-| doses | 5 | 1 (constant) |
+| doses | 5 | 6 parsed values (0, 0.05, 0.275, 0.5, 2.525, 5 uM) |
 | controls | 5,857 | 516 |
 | axis | **chemical** (OOD-drug, dose) | **genotypic** (cross-line, mutation) |
 | mutation panel | A549 only (KRAS·STK11·CDKN2A·CDKN2B·SMARCA4) | 30-gene driver panel, 15 variable |
 
 (See `dataset_summary.csv`.)
 
-## Figures
+## Primary figures (`primary/`)
 
-| Figure | Content | Script |
-|---|---|---|
-| **E1** `fig_E1_mutation_oncoprint` | driver-mutation oncoprint (Tahoe-15) + A549 anchor | `plot_E1_mutation_status.py` |
-| **E2** `fig_E2_drug_characterization` | MOA distributions + MW + chemical space | `plot_E2_drug_functions.py` |
-| **E3** `fig_E3_expression_umap` | cell counts + expression UMAPs (sci-Plex by MOA/dose, Tahoe by line/cluster) | `plot_E3_expression_cells.py` |
+| Figure | Stem | Size | Question answered |
+|---|---|---|---|
+| **E1** | `fig_E1_mutation_oncoprint` | full 183×78 mm | Mutation ground truth — why lines are not interchangeable |
+| **E2a** | `fig_E2_sciplex_moa` | half 89 mm | Focused epigenetic/kinase library (sci-Plex) |
+| **E2b** | `fig_E2_tahoe_moa` | half 89 mm | Broader Tahoe pharmacology |
+| **E3** | `fig_E3_joint_response_mutation_umap` | full 183×78 mm | Tahoe + sci-Plex 24h joint mutation-context response UMAP |
+| **E3b** | `fig_E3_tahoe_mutation_context_umap` | full 183×78 mm | Expression is line/mutation islands → need genotype conditioning |
 
-Each has `.pdf` + `.png` + `.tiff` + `_caption.md`. Built with Cell Press style (`cell_figure_style.py`).
+Each stem has `.pdf` + `.png` + `.tiff` + `_caption.md`.
 
-## Build
+## Reproduce
 
 ```bash
-python cpa_training/build_data_exploration_figures.py
-# or individually:
-python cpa_training/plot_E1_mutation_status.py --outdir datasets/exploration
-python cpa_training/plot_E2_drug_functions.py --outdir datasets/exploration
-python cpa_training/plot_E3_expression_cells.py --outdir datasets/exploration   # ~5 min (UMAP)
+# from repo root
+python exploration/build_all.py
+```
+
+See [`../../exploration/README.md`](../../exploration/README.md) for options, data paths, and deps.
+Legacy alias (same entry point):
+
+```bash
+python madrix/build_data_exploration_figures.py
 ```
 
 ## Key takeaways
 
-- **Mutation status (E1):** TP53 and KRAS most recurrent (12/15 lines); A549 = sci-Plex anchor with KRAS·STK11·CDKN2A·CDKN2B·SMARCA4.
-- **Drug functions (E2):** sci-Plex 3 = focused epigenetic/kinase library (100% MOA coverage); Tahoe = broad diverse library (47.7% MOA coverage, 197 unclear). Both Lipinski-compliant.
-- **Cells & expression (E3):** sci-Plex = dose-driven within-line structure; Tahoe = line-identity-dominated transcriptome; genotype clusters don't collapse to single expression neighborhoods.
+- **E1:** TP53 and KRAS most recurrent (12/15 lines); Tahoe includes A549, the sci-Plex genotype.
+- **E2:** sci-Plex = focused chemical library; Tahoe = broad diverse library.
+- **E3:** Joint response UMAP overlays sci-Plex A549 on Tahoe line islands; genotype still dominates.
+- **E3b:** Tahoe expression space is mutation-partitioned before perturbation.
 
 ## Related
 
-- Modeling evaluation figures: [`../../cpa_training/results/figures/`](../../cpa_training/results/figures/) (`RESULTS_INDEX.md`)
-- Final project report: [`../../cpa_training/PROJECT_REPORT.md`](../../cpa_training/PROJECT_REPORT.md)
+- Modeling evaluation figures: [`../../madrix/results/figures/`](../../madrix/results/figures/) (`RESULTS_INDEX.md`)
+- Final project report: [`../../madrix/PROJECT_REPORT.md`](../../madrix/PROJECT_REPORT.md)
