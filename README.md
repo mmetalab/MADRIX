@@ -2,75 +2,143 @@
 
 **Mutational-Aware Drug Response Inference for transcriptomic eXpression**
 
-MADRIX is a mutation-aware generative modeling project for predicting drug-induced transcriptional responses across lung-cancer mutational backgrounds.
+MADRIX extends the compositional perturbation autoencoder (CPA) with a
+mutation-derived context embedding. This publication repository contains the
+supported model implementation and the complete offline reproduction surface
+for manuscript Figures 1–5. Historical experiments and generated training
+artifacts are intentionally excluded.
 
-## Introduction
+## Installation and public API
 
-Lung cancer remains the leading cause of cancer-related deaths worldwide, accounting for nearly 2.5 million new cases and 1.8 million deaths annually. This persistent lethality is partly driven by substantial molecular and phenotypic heterogeneity across patients. Recurrent driver and co-occurring alterations, including mutations in *KRAS*, *EGFR*, *KEAP1* and other oncogenic or tumor-suppressive genes, define molecularly distinct subtypes of lung cancer with divergent therapeutic vulnerabilities, resistance mechanisms, and clinical outcomes. Oncogenic mutations reshape transcriptional programs, signaling pathway dependencies, and adaptive resistance networks, meaning that the same compound may induce distinct phenotypic consequences across different mutational backgrounds. Therefore, there is a growing need for mutation-aware phenotypic drug discovery strategies that can connect genetic context with drug-induced transcriptional responses.
+The supported Python range is 3.9–3.10, as declared in `pyproject.toml`. The
+release was validated in the `cpa` Conda environment with Python 3.9. Install
+the repository through Poetry's build metadata; no `setup.py` is required.
 
-Transcriptome-guided phenotypic drug discovery provides a promising framework for this challenge. By measuring or predicting whole-profile gene expression changes after perturbation, this approach can identify compounds that shift tumor cells toward desired therapeutic states, such as growth suppression, pathway inhibition, or reversal of malignant transcriptional programs. However, exhaustive experimental profiling of lung cancer cell lines across all combinations of drugs, doses, exposure times, and mutation backgrounds remains impractical. Computational perturbation modeling, as a result, has emerged as an effective tool. By analyzing genetic perturbation data from large-scale biological datasets, researchers are able to create models that can characterize drug–gene interactions and predict patient responses. This allows specific compounds to be prioritized for experimental validation or repurposed for alternative uses, potentially saving decades of research and billions of dollars. Lung cancer is particularly suited for this method due to its diverse mutations and highly variable patient outcomes.
+```bash
+conda activate cpa
+python -m pip install -e . --no-deps
+python -m pip install -r madrix/requirements_extra.txt
+```
 
-Recent deep-learning approaches, including the compositional perturbation autoencoder (CPA), chemCPA, and PRnet, have demonstrated the potential to predict drug-induced transcriptional responses under different cellular contexts, dosages, or even unseen chemical perturbations. CPA models transcriptional responses across perturbations and covariates such as dose, time, and cell type, whereas chemCPA extends this idea toward unseen compounds using chemical representations. PRnet further highlights the feasibility of predicting transcriptional responses to novel chemical perturbations at bulk and single-cell levels. Although pharmacogenomic studies have established strong links between cancer genomic alterations and drug sensitivity, most existing models predict scalar drug response endpoints such as IC₅₀ or AUC rather than mutation-conditioned transcriptional phenotypes after perturbation. In parallel, recent perturbation prediction models such as CPA and chemCPA have enabled *in silico* prediction of drug-induced gene expression responses across cell types, doses and compounds, but they are not specifically designed to model how lung cancer driver mutations reshape drug-induced transcriptional states. This leaves a critical gap for mutation-aware phenotypic drug discovery in lung cancer.
+The stable import surface is:
 
-In this study, we developed **MADRIX**, a mutation-aware generative model that predicts drug response given different mutation status.
+```python
+import cpa
+from madrix import MutationEmbedding, ordered_mutation_matrix
+```
 
-## Repository layout
+MADRIX does not change CPA's default save behavior for external callers. Its
+own commands disable implicit saving unless a model-save option is selected.
 
-| Path | Role |
+## Repository and generated-file layout
+
+| Path | Contract |
 |---|---|
-| [`madrix/`](madrix/) | Research code: training, evaluation, mutation embedding, manuscript figures |
-| [`cpa/`](cpa/) | Vendored upstream [CPA](https://github.com/theislab/cpa) library (`import cpa`); MADRIX builds on CPA |
-| [`exploration/`](exploration/) | Data-exploration figure reproduction (E1–E3) |
-| [`datasets/`](datasets/) | Local AnnData / drug features (**not uploaded**; see `.gitignore`) |
-| [`docs/`](docs/) | Tutorials and notes; upstream CPA docs retained under `docs/` |
+| `cpa/` | Vendored upstream CPA package; preserves `import cpa` |
+| `madrix/scripts/modeling/` | Tahoe and Maynard training/evaluation commands |
+| `madrix/scripts/data/` | Essential local-data download and preparation commands |
+| `madrix/scripts/common/` | Mutation embedding, metrics, plotting, and shared paths |
+| `madrix/scripts/figures/` | Editable Figure 1 architecture source |
+| `madrix/scripts/maintenance/` | Canonical validator and GitHub release preflight |
+| `exploration/` | Raw-data lineage for Figure 2 |
+| `madrix/results/` | Only public results: references, notebooks, compact inputs, and 25 panel pairs |
+| `datasets/` | Required local inputs; ignored except for its inventory README |
+| `output/modeling/` | Ignored raw metrics and modeling reports |
+| `output/data_qc/` | Ignored data-preparation and annotation reports |
+| `madrix/cache/` | Ignored embeddings and reusable metric caches |
+| `lightning_logs/` | Ignored explicit checkpoints and model exports |
 
-## Getting started
+Only the four canonical notebooks may write beneath `madrix/results`. Their
+processed inputs are the supported public reproduction boundary; upstream
+training and large-H5AD preprocessing are not required to rebuild the panels.
 
-- **Project status:** [`madrix/PROJECT_STATUS.md`](madrix/PROJECT_STATUS.md)
-- **Progress log:** [`madrix/PROJECT_LOG.md`](madrix/PROJECT_LOG.md)
-- **Exploration figures:** [`exploration/README.md`](exploration/README.md)
+## Reproduce Figures 1–5
 
-Rebuild exploration figures (requires local datasets):
-
-```bash
-python exploration/build_all.py
-```
-
-Browse data-exploration paths and figures:
-
-```bash
-jupyter notebook exploration/visualize_exploration.ipynb
-```
-
-Rebuild modeling summary and browse evaluation metrics + manuscript figures:
+Figure 1 is retained as the canonical architecture reference and has no
+notebook. Its editable source writes to ignored `output/figure1/`:
 
 ```bash
-python madrix/build_modeling_summary.py
-jupyter notebook madrix/visualize_modeling_results.ipynb
+python -m madrix.scripts.figures.plot_fig1_architecture
 ```
 
-Install the vendored CPA package in editable mode (same env as training):
+Figures 2–5 run offline from committed compact inputs. Each command overwrites
+only its own PDF/PNG panel directory.
 
 ```bash
-pip install -e .
+conda run -n cpa jupyter nbconvert --to notebook --execute --inplace \
+  madrix/results/01_data_exploration/Figure2_generation.ipynb
+conda run -n cpa jupyter nbconvert --to notebook --execute --inplace \
+  madrix/results/02_modeling_performance/Figure3_generation.ipynb
+conda run -n cpa jupyter nbconvert --to notebook --execute --inplace \
+  madrix/results/03_clinical_comutation/Figure4_generation.ipynb
+conda run -n cpa jupyter nbconvert --to notebook --execute --inplace \
+  madrix/results/04_scrna_biology/Figure5_generation.ipynb
+conda run -n cpa python -m madrix.scripts.maintenance.validate_figures_madrix_results
 ```
 
-## Data note
+The [figure manifest](madrix/results/FIGURE_MANIFEST.json) maps all 25 panels to
+their notebook, compact inputs, outputs, and retained upstream source. Section
+details live in the [results index](madrix/results/README.md).
 
-Large files (`.h5ad`, checkpoints, caches) are gitignored. Expected local inputs are summarized in [`datasets/README.md`](datasets/README.md).
+## Supported modeling commands
 
-## Upstream CPA
+All commands are import-safe and expose complete options through `--help`.
 
-MADRIX uses the Compositional Perturbation Autoencoder as its modeling backbone. Upstream install/tutorials: [`docs/upstream_cpa.md`](docs/upstream_cpa.md).
+| Command | Main local input | Default generated location |
+|---|---|---|
+| `python -m madrix.scripts.modeling.run_tahoe15_fewshot_cv` | `datasets/tahoe_lung_full.h5ad` | `output/modeling/tahoe15_fewshot_cv.csv`; cache in `madrix/cache/` |
+| `python -m madrix.scripts.modeling.run_perline` | `datasets/tahoe_lung_full.h5ad` | `output/modeling/perline/`; explicit models in `lightning_logs/` |
+| `python -m madrix.scripts.modeling.eval_tahoe_perline_parity` | Tahoe data and per-line checkpoints | `output/modeling/perline/`; metric cache in `madrix/cache/` |
+| `python -m madrix.scripts.modeling.run_transfer_matrix` | `datasets/tahoe_lung_full.h5ad` | `output/modeling/transfer_matrix.csv`; no model saving |
+| `python -m madrix.scripts.modeling.run_maynard_tissue_v2_model` | Maynard V2, Tahoe, sci-Plex | `output/modeling/maynard_tissue_v2/`; model only with `--save-model` |
+| `python -m madrix.scripts.modeling.run_maynard_tissue_lopo_cv` | Maynard V2 and joint-model inputs | `output/modeling/maynard_tissue_lopo/` |
 
-If CPA is helpful in your research, please cite:
+Use `--smoke` for bounded validation where supported. `run_perline` also keeps
+the `SMOKE` and `PERLINE_ONLY` environment aliases; `run_transfer_matrix` keeps
+`SMOKE` and `TRANSFER_LINES`. MoLFormer downloads are disabled by default in
+the modeling process environment, so a complete local cache is recommended.
 
-```bibtex
-@article{lotfollahi2023predicting,
-  title={Predicting cellular responses to complex perturbations in high-throughput screens},
-  author={Lotfollahi, Mohammad and Klimovskaia Susmelj, Anna and De Donno, Carlo and Hetzel, Leon and Ji, Yuge and Ibarra, Ignacio L and Srivatsan, Sanjay R and Naghipourfar, Mohsen and Daza, Riza M and Martin, Beth and others},
-  journal={Molecular Systems Biology},
-  pages={e11517},
-  year={2023}
-}
+## Supported data-provisioning commands
+
+The nine retained tools are deliberately narrow:
+
+```bash
+python -m madrix.scripts.data.download_maynard_3ca --help
+python -m madrix.scripts.data.prepare_maynard_tissue --help
+python -m madrix.scripts.data.make_maynard_cpa_ready --help
+python -m madrix.scripts.data.annotate_maynard_v2 --help
+python -m madrix.scripts.data.ingest_maynard_treatment_timepoints --help
+python -m madrix.scripts.data.prepare_sciplex3_tahoe5000 --help
+python -m madrix.scripts.data.download_tcga_bronchus_lung --help
+python -m madrix.scripts.data.download_tcga_lung_gene_expression --help
+python -m madrix.scripts.data.download_gdc_primary_site_gene_expression --help
 ```
+
+Data files stay under ignored `datasets/`; QC reports go to
+`output/data_qc/`. The exact retained local inventory and provenance-only files
+are listed in [datasets/README.md](datasets/README.md).
+
+## Validation and GitHub publication
+
+```bash
+python -m compileall -q cpa madrix exploration tests
+conda run -n cpa pytest -q
+conda run -n cpa python -m madrix.scripts.maintenance.validate_figures_madrix_results
+conda run -n cpa python -m madrix.scripts.maintenance.check_public_release
+python -m build
+python -m pip check
+```
+
+The preflight rejects root-level CPA outputs, numbered duplicates, stale result
+paths, broken local documentation links, caches, dataset leakage, loose scripts,
+and Git-visible files above 10 MiB. Follow the
+[release checklist](docs/GITHUB_RELEASE_CHECKLIST.md) only after every check
+passes. This cleanup does not stage, commit, push, rewrite history, or use Git
+LFS.
+
+## Citation and license
+
+MADRIX vendors and adapts CPA. See [upstream CPA provenance and citation](docs/upstream_cpa.md)
+before publishing derived work. MADRIX is distributed under the repository's
+[MIT license](LICENSE); the upstream CPA source provenance and license should
+also be respected.

@@ -1,0 +1,186 @@
+{
+  "title": "Canonical Figures_MADRIX results",
+  "schema_version": 1,
+  "generated_on": "2026-08-25",
+  "figure_1": {
+    "reference": "Figures_MADRIX/Figure 1.png",
+    "notebook": null,
+    "status": "unchanged"
+  },
+  "figures": {
+    "Figure2": {
+      "reference": "Figures_MADRIX/Figure2.pdf",
+      "notebook": "01_data_exploration/Figure2_generation.ipynb",
+      "panels": {
+        "A": {
+          "description": "Tahoe-15 driver-gene mutation oncoprint",
+          "inputs": ["01_data_exploration/figure_inputs/mutation_oncoprint.csv"],
+          "outputs": ["01_data_exploration/figures/Figure2/panels/A_mutation_oncoprint.pdf", "01_data_exploration/figures/Figure2/panels/A_mutation_oncoprint.png"],
+          "upstream": ["exploration/plot_E1_mutation_status.py"]
+        },
+        "B": {
+          "description": "Tahoe mutation-context UMAP",
+          "inputs": ["01_data_exploration/figure_inputs/tahoe_expression_umap.csv.gz"],
+          "outputs": ["01_data_exploration/figures/Figure2/panels/B_tahoe_mutation_context_umap.pdf", "01_data_exploration/figures/Figure2/panels/B_tahoe_mutation_context_umap.png"],
+          "upstream": ["exploration/plot_E3_expression_cells.py"]
+        },
+        "C": {
+          "description": "Tahoe-100M drug MOA counts",
+          "inputs": ["01_data_exploration/figure_inputs/drug_moa_counts.csv"],
+          "outputs": ["01_data_exploration/figures/Figure2/panels/C_tahoe_moa.pdf", "01_data_exploration/figures/Figure2/panels/C_tahoe_moa.png"],
+          "upstream": ["exploration/plot_E2_drug_functions.py"]
+        },
+        "D": {
+          "description": "sci-Plex 3 drug MOA counts",
+          "inputs": ["01_data_exploration/figure_inputs/drug_moa_counts.csv"],
+          "outputs": ["01_data_exploration/figures/Figure2/panels/D_sciplex_moa.pdf", "01_data_exploration/figures/Figure2/panels/D_sciplex_moa.png"],
+          "upstream": ["exploration/plot_E2_drug_functions.py"]
+        }
+      }
+    },
+    "Figure3": {
+      "reference": "Figures_MADRIX/Figure3.pdf",
+      "notebook": "02_modeling_performance/Figure3_generation.ipynb",
+      "panels": {
+        "A": {
+          "description": "Evaluable-drug counts",
+          "inputs": ["02_modeling_performance/figure_inputs/metrics.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/A_evaluable_drug_counts.pdf", "02_modeling_performance/figures/Figure3/panels/A_evaluable_drug_counts.png"],
+          "upstream": ["madrix/scripts/modeling/run_tahoe15_fewshot_cv.py"]
+        },
+        "B": {
+          "description": "Few-shot all-gene grouped bars",
+          "inputs": ["02_modeling_performance/figure_inputs/tahoe15_fewshot_cv.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/B_fewshot_mean_all.pdf", "02_modeling_performance/figures/Figure3/panels/B_fewshot_mean_all.png"],
+          "upstream": ["madrix/scripts/modeling/run_tahoe15_fewshot_cv.py"]
+        },
+        "C": {
+          "description": "Free-versus-mutation all-gene slopegraph",
+          "inputs": ["02_modeling_performance/figure_inputs/perline_metrics.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/C_free_mutation_mean_all.pdf", "02_modeling_performance/figures/Figure3/panels/C_free_mutation_mean_all.png"],
+          "upstream": ["madrix/scripts/modeling/eval_tahoe_perline_parity.py"]
+        },
+        "D": {
+          "description": "Few-shot top-20-DEG grouped bars",
+          "inputs": ["02_modeling_performance/figure_inputs/tahoe15_fewshot_cv.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/D_fewshot_mean_top20.pdf", "02_modeling_performance/figures/Figure3/panels/D_fewshot_mean_top20.png"],
+          "upstream": ["madrix/scripts/modeling/run_tahoe15_fewshot_cv.py"]
+        },
+        "E": {
+          "description": "Free-versus-mutation top-20-DEG slopegraph",
+          "inputs": ["02_modeling_performance/figure_inputs/perline_metrics.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/E_free_mutation_mean_top20.pdf", "02_modeling_performance/figures/Figure3/panels/E_free_mutation_mean_top20.png"],
+          "upstream": ["madrix/scripts/modeling/eval_tahoe_perline_parity.py"]
+        },
+        "F": {
+          "description": "Cross-line transfer heatmap",
+          "inputs": ["02_modeling_performance/figure_inputs/transfer_matrix.csv"],
+          "outputs": ["02_modeling_performance/figures/Figure3/panels/F_crossline_transfer.pdf", "02_modeling_performance/figures/Figure3/panels/F_crossline_transfer.png"],
+          "upstream": ["madrix/scripts/modeling/run_transfer_matrix.py"]
+        }
+      }
+    },
+    "Figure4": {
+      "reference": "Figures_MADRIX/Figure4.pdf",
+      "notebook": "03_clinical_comutation/Figure4_generation.ipynb",
+      "panels": {
+        "A": {
+          "description": "TCGA lung mutation frequency",
+          "inputs": ["03_clinical_comutation/figure_inputs/tcga_mutation_frequency.csv"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/A_mutation_frequency.pdf", "03_clinical_comutation/figures/Figure4/panels/A_mutation_frequency.png"],
+          "upstream": []
+        },
+        "B": {
+          "description": "Overall survival by TP53 status",
+          "inputs": ["03_clinical_comutation/figure_inputs/tcga_survival_cases.csv.gz"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/B_tp53_survival.pdf", "03_clinical_comutation/figures/Figure4/panels/B_tp53_survival.png"],
+          "upstream": []
+        },
+        "C": {
+          "description": "KRAS-mutant survival by TP53 status",
+          "inputs": ["03_clinical_comutation/figure_inputs/tcga_survival_cases.csv.gz"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/C_kras_mut_tp53_survival.pdf", "03_clinical_comutation/figures/Figure4/panels/C_kras_mut_tp53_survival.png"],
+          "upstream": []
+        },
+        "D": {
+          "description": "Survival by therapeutic agent",
+          "inputs": ["03_clinical_comutation/figure_inputs/tcga_survival_cases.csv.gz"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/D_therapeutic_agents.pdf", "03_clinical_comutation/figures/Figure4/panels/D_therapeutic_agents.png"],
+          "upstream": []
+        },
+        "E": {
+          "description": "Cisplatin KRAS-mutant survival by TP53 status",
+          "inputs": ["03_clinical_comutation/figure_inputs/tcga_survival_cases.csv.gz"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/E_cisplatin_kras_mut_tp53.pdf", "03_clinical_comutation/figures/Figure4/panels/E_cisplatin_kras_mut_tp53.png"],
+          "upstream": []
+        },
+        "F": {
+          "description": "Cisplatin priority-gene heatmap",
+          "inputs": ["03_clinical_comutation/figure_inputs/cisplatin_priority_gene_levels.csv"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/F_cisplatin_priority_heatmap.pdf", "03_clinical_comutation/figures/Figure4/panels/F_cisplatin_priority_heatmap.png"],
+          "upstream": []
+        },
+        "G": {
+          "description": "Cisplatin five-gene boxplot row",
+          "inputs": ["03_clinical_comutation/figure_inputs/cisplatin_priority_gene_levels.csv"],
+          "outputs": ["03_clinical_comutation/figures/Figure4/panels/G_cisplatin_priority_boxplots.pdf", "03_clinical_comutation/figures/Figure4/panels/G_cisplatin_priority_boxplots.png"],
+          "upstream": []
+        }
+      }
+    },
+    "Figure5": {
+      "reference": "Figures_MADRIX/Figure5.pdf",
+      "notebook": "04_scrna_biology/Figure5_generation.ipynb",
+      "panels": {
+        "A": {
+          "description": "EGFR/osimertinib cohort UMAP by treatment timepoint",
+          "inputs": ["04_scrna_biology/figure_inputs/maynard_osi_embeddings_coords.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/A_umap_treatment.pdf", "04_scrna_biology/figures/Figure5/panels/A_umap_treatment.png"],
+          "upstream": []
+        },
+        "B": {
+          "description": "EGFR/osimertinib cohort UMAP by compartment",
+          "inputs": ["04_scrna_biology/figure_inputs/maynard_osi_embeddings_coords.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/B_umap_compartment.pdf", "04_scrna_biology/figures/Figure5/panels/B_umap_compartment.png"],
+          "upstream": []
+        },
+        "C": {
+          "description": "TH226 UMAP by cell type",
+          "inputs": ["04_scrna_biology/figure_inputs/maynard_osi_embeddings_coords.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/C_umap_celltype_TH226.pdf", "04_scrna_biology/figures/Figure5/panels/C_umap_celltype_TH226.png"],
+          "upstream": []
+        },
+        "D": {
+          "description": "Cell-type-specific DEG bubble plot",
+          "inputs": ["04_scrna_biology/figure_inputs/maynard_osi_celltype_top20.csv"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/D_celltype_specific_genes.pdf", "04_scrna_biology/figures/Figure5/panels/D_celltype_specific_genes.png"],
+          "upstream": []
+        },
+        "E": {
+          "description": "MADRIX-predicted versus observed response",
+          "inputs": ["04_scrna_biology/figure_inputs/maynard_osi_pred_vs_obs.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/E_madrix_pred_vs_obs.pdf", "04_scrna_biology/figures/Figure5/panels/E_madrix_pred_vs_obs.png"],
+          "upstream": []
+        },
+        "F": {
+          "description": "PTN expression overall survival",
+          "inputs": ["04_scrna_biology/figure_inputs/gdc_expression_survival_cases.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/F_ptn_survival.pdf", "04_scrna_biology/figures/Figure5/panels/F_ptn_survival.png"],
+          "upstream": []
+        },
+        "G": {
+          "description": "DIAPH3 expression overall survival",
+          "inputs": ["04_scrna_biology/figure_inputs/gdc_expression_survival_cases.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/G_diaph3_survival.pdf", "04_scrna_biology/figures/Figure5/panels/G_diaph3_survival.png"],
+          "upstream": []
+        },
+        "H": {
+          "description": "VCAN expression overall survival",
+          "inputs": ["04_scrna_biology/figure_inputs/gdc_expression_survival_cases.csv.gz"],
+          "outputs": ["04_scrna_biology/figures/Figure5/panels/H_vcan_survival.pdf", "04_scrna_biology/figures/Figure5/panels/H_vcan_survival.png"],
+          "upstream": []
+        }
+      }
+    }
+  }
+}

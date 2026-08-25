@@ -1,2 +1,0 @@
-primary_driver_gene,cell_state_clean,n_predictions,n_matched,matched_mean_rank,unmatched_mean_rank,matched_mean_score,unmatched_mean_score
-EGFR,Malignant,27,11,11.818181818181818,15.5,7.089727011593905,7.086365103721619

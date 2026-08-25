@@ -1,33 +1,37 @@
-# Upstream CPA (Compositional Perturbation Autoencoder)
+# Upstream CPA provenance and citation
 
-MADRIX vendors the [theislab/CPA](https://github.com/theislab/cpa) library under [`../cpa/`](../cpa/) so training code can `import cpa`. The Python package name remains **`cpa`** / PyPI **`cpa-tools`**; do not rename this package or MADRIX imports will break.
+MADRIX vendors the `cpa` Python package so the supported public import remains
+`import cpa`. The upstream project is the Compositional Perturbation Autoencoder
+maintained by Theis Lab:
 
-## Install
+- Source: <https://github.com/theislab/cpa>
+- Paper: <https://doi.org/10.15252/msb.202211517>
+- PubMed: <https://pubmed.ncbi.nlm.nih.gov/37154091/>
+- Open-access article: <https://pmc.ncbi.nlm.nih.gov/articles/PMC10258562/>
 
-From the MADRIX repo root (editable):
-
-```bash
-pip install -e .
-```
-
-Or follow upstream instructions: [CPA installation](https://cpa-tools.readthedocs.io/en/latest/installation.html).
-
-## Tutorials
-
-Upstream tutorials: [CPA docs tutorials](https://cpa-tools.readthedocs.io/en/latest/tutorials/index.html).
-
-Local copies / related notes live under [`tutorials/`](tutorials/).
+The upstream paper describes CPA as a compositional, interpretable single-cell
+response model for perturbations, dosages, covariates, and unseen combinations.
+MADRIX retains that model interface and adds mutation-derived context features
+for the workflows in this repository.
 
 ## Citation
 
+Please cite the original CPA article when using the vendored model:
+
 ```bibtex
 @article{lotfollahi2023predicting,
-  title={Predicting cellular responses to complex perturbations in high-throughput screens},
-  author={Lotfollahi, Mohammad and Klimovskaia Susmelj, Anna and De Donno, Carlo and Hetzel, Leon and Ji, Yuge and Ibarra, Ignacio L and Srivatsan, Sanjay R and Naghipourfar, Mohsen and Daza, Riza M and Martin, Beth and others},
-  journal={Molecular Systems Biology},
-  pages={e11517},
-  year={2023}
+  title   = {Predicting cellular responses to complex perturbations in high-throughput screens},
+  author  = {Lotfollahi, Mohammad and Klimovskaia Susmelj, Anna and De Donno, Carlo and others},
+  journal = {Molecular Systems Biology},
+  volume  = {19},
+  number  = {6},
+  pages   = {e11517},
+  year    = {2023},
+  doi     = {10.15252/msb.202211517}
 }
 ```
 
-MADRIX-specific genotype conditioning is implemented in [`../madrix/mutation_embedding.py`](../madrix/mutation_embedding.py), not in the upstream `cpa/` package.
+The upstream repository identifies its code license as BSD-3-Clause. This
+repository's top-level `LICENSE` covers MADRIX-authored material; users should
+preserve upstream notices and satisfy both applicable licenses when
+redistributing the vendored CPA code or derivatives.

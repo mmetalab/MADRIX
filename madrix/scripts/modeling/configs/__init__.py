@@ -1,0 +1,1 @@
+"""Supported MADRIX model configurations."""

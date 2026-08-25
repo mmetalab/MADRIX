@@ -1,3 +1,0 @@
-dataset,cells,genes,cell_lines,drugs,doses,controls,dose_values
-sci-Plex 3 (A549),243373,5000,1,188,5,5857,"0,10,100,1000,10000 nM"
-Tahoe-100M (lung),40707,5000,15,379,6,516,"0,0.05,0.275,0.5,2.525,5 uM"

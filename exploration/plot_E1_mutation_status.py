@@ -20,7 +20,7 @@ import scanpy as sc
 from scipy.cluster.hierarchy import leaves_list, linkage
 from scipy.spatial.distance import pdist, squareform
 
-from cell_figure_style import (
+from madrix.scripts.common.cell_figure_style import (
     EXPLORATION_FONT_PT,
     OKABE_ITO,
     nature_figsize,

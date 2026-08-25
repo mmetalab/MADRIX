@@ -1,0 +1,25 @@
+dataset,rank,label,count
+Tahoe-100M,1,DNA Synthesis/Repair Inhibitor,27
+Tahoe-100M,2,Cyclooxygenase Inhibitor,13
+Tahoe-100M,3,EGFR/ERBB Inhibitor,12
+Tahoe-100M,4,Multi-TK Inhibitor,10
+Tahoe-100M,5,Adrenoceptor Agonist,8
+Tahoe-100M,6,Microtubule Inhibitor,7
+Tahoe-100M,7,mTOR Inhibitor,7
+Tahoe-100M,8,PI3K/AKT Inhibitor,6
+Tahoe-100M,9,JAK/STAT Inhibitor,6
+Tahoe-100M,10,Protein Synthesis Inhibitor,6
+Tahoe-100M,11,Glucocorticoid Receptor Agonist,5
+Tahoe-100M,12,MEK Inhibitor,5
+sci-Plex 3,1,Histone Deacetylation,32
+sci-Plex 3,2,RTK Activity,19
+sci-Plex 3,3,JAK Kinase Activity,18
+sci-Plex 3,4,Aurora Kinase Activity,16
+sci-Plex 3,5,ADP-Ribosylation,8
+sci-Plex 3,6,Nucleotide Analog,7
+sci-Plex 3,7,Histone Methylation,7
+sci-Plex 3,8,Nuclear Receptor Activity,6
+sci-Plex 3,9,Antioxidant,4
+sci-Plex 3,10,MAPK Activity,4
+sci-Plex 3,11,DNA Methylation,4
+sci-Plex 3,12,PI3K-AKT-mTOR Activity,3

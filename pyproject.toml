@@ -7,7 +7,9 @@ license = "MIT"
 readme = "README.md"
 packages = [
     {include = "cpa"},
+    {include = "madrix"},
 ]
+exclude = ["madrix/results/**"]
 
 [tool.poetry.dependencies]
 python = ">=3.9, <3.11"

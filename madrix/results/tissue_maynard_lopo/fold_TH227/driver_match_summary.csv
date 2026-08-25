@@ -1,2 +1,0 @@
-primary_driver_gene,cell_state_clean,n_predictions,n_matched,matched_mean_rank,unmatched_mean_rank,matched_mean_score,unmatched_mean_score
-ALK,Malignant,27,5,13.8,14.045454545454545,9.268485641479492,9.267817583951084

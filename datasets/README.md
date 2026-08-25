@@ -1,31 +1,63 @@
-# Datasets (local only)
+# Local dataset inventory
 
-Large AnnData and drug-feature files live here and are **gitignored**.
-Do not commit `.h5ad`, checkpoints, or embedding caches.
+Everything under `datasets/` is local-only and ignored by Git except this file.
+The public Figure 2–5 notebooks use committed compact tables under
+`madrix/results/*/figure_inputs/`; none of the large files below is needed for
+offline panel regeneration.
 
-## Expected local files (exploration + MADRIX training)
+## Model and single-cell inputs
 
-| Path | Used by |
+| Exact local path | Purpose |
 |---|---|
-| `sciplex3_a549_cpa.h5ad` | sci-Plex 3 A549 CPA-ready; exploration E3 + training |
-| `tahoe_lung_full.h5ad` | Tahoe-100M lung (15 lines); exploration E1/E3/E3b + training |
-| `drug_features/drug_table.parquet` | MOA annotations; exploration E2 |
-| `drug_features/molformer_embeddings.npy` | MoLFormer drug embeddings (optional locally) |
+| `tahoe_lung_full.h5ad` | Tahoe Figure 2 lineage and few-shot, per-line, parity, and transfer workflows |
+| `sciplex3_a549_cpa.h5ad` | Figure 2 sci-Plex lineage and harmonization fallback |
+| `sciplex3_a549_tahoe5000_cpa.h5ad` | Tahoe-gene-space sci-Plex input for Maynard joint modeling |
+| `drug_features/drug_table.parquet` | Drug mechanism-of-action annotation for Figure 2 lineage |
+| `tissue_maynard/maynard2020_3ca_raw.h5ad` | Prepared Maynard 2020 source data |
+| `tissue_maynard/maynard2020_cpa_ready_v2.h5ad` | Annotated V2 Maynard input used by tissue modeling |
+| `tissue_maynard/supplements/S0092867420308825_mmc1.xlsx` | Treatment-timepoint and clinical mapping |
+| `tissue_maynard/DOWNLOAD_INSTRUCTIONS.md` | Local acquisition notes |
 
-## Optional / related
+The intermediate `maynard2020_cpa_ready.h5ad` and raw 3CA directory may be
+recreated by the retained preparation pipeline but are not part of the final
+retained inventory.
 
-| Path | Notes |
-|---|---|
-| `SrivatsanTrapnell2020_sciplex3.h5ad` | Full sci-Plex 3 raw download |
-| `sciplex3_a549_tahoe5000_cpa.h5ad` | Shared 5k-gene sci-Plex panel |
-| `tissue_maynard/*.h5ad` | Maynard 2020 tissue application |
+## Compact TCGA/GDC inputs
 
-## Reproduce exploration figures
+These files support Figure 4 mutation/clinical lineage or the Figure 5
+expression-survival lineage:
 
-With the files above present:
+- `tcga_bronchus_lung/DOWNLOAD_MANIFEST.json`
+- `tcga_bronchus_lung/cases.csv`
+- `tcga_bronchus_lung/clinical_survival.csv`
+- `tcga_bronchus_lung/clinical_survival_full_site.csv`
+- `tcga_bronchus_lung/clinical_drugs.csv`
+- `tcga_bronchus_lung/clinical_drugs_full_site.csv`
+- `tcga_bronchus_lung/mutations_maf_tidy.csv`
+- `tcga_bronchus_lung/gdc_mutation_frequency_cgc.json`
+- `tcga_bronchus_lung/gdc_therapeutic_agents_facet.json`
 
-```bash
-python exploration/build_all.py
-```
+The exact three-gene GDC provenance set is retained for each of `PTN`,
+`DIAPH3`, and `VCAN`:
 
-See [`../exploration/README.md`](../exploration/README.md).
+- `gdc_bronchus_and_lung_<GENE>_download_manifest.json`
+- `gdc_bronchus_and_lung_<GENE>_cases.csv`
+- `gdc_bronchus_and_lung_<GENE>_expression_uqfpkm.csv`
+- `gdc_bronchus_and_lung_<GENE>_survival.csv`
+
+These 12 gene-specific files are provenance-only. The public Figure 5 notebook
+uses the frozen multi-gene case table in its `figure_inputs/` directory. Four
+older TCGA/PTN-only duplicates were removed because the GDC primary-site PTN
+set above supersedes them.
+
+## Boundaries
+
+- Public/offline figures: compact committed inputs in `madrix/results`.
+- Local model retraining: the H5AD and annotation inputs above, plus ignored
+  caches in `madrix/cache/` and optional models in `lightning_logs/`.
+- Data preparation: the supported `python -m madrix.scripts.data.…` commands
+  documented in the root README; their reports default to `output/data_qc/`.
+
+Tahoe, sci-Plex, Maynard, TCGA, and GDC data must be obtained and used under
+their original providers' access terms. No local data file should be staged or
+uploaded to GitHub.

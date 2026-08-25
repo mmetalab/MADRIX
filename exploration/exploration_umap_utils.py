@@ -8,7 +8,7 @@ import scanpy as sc
 from matplotlib import patheffects as pe
 from matplotlib.axes import Axes
 
-from cell_figure_style import OKABE_ITO
+from madrix.scripts.common.cell_figure_style import OKABE_ITO
 
 # Separable Okabe–Ito mutation palette (E3b/E3c shared; color-blind safe)
 MUTATION_CONTEXT_COLORS = {

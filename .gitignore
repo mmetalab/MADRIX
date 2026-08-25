@@ -1,175 +1,100 @@
-# Byte-compiled / optimized / DLL files
+# Python and test caches
 __pycache__/
 *.py[cod]
-*$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# PyInstaller
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
+.pytest_cache/
 .coverage
 .coverage.*
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
-.pytest_cache/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-.python-version
-
-# Environments
+# Environments and packaging
 .env
-.venv
+.venv/
 env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+build/
+dist/
+*.egg-info/
 
-# Spyder / Rope
-.spyderproject
-.spyproject
-.ropeproject
-
-# mkdocs
-/site
-
-# mypy / pyre
-.mypy_cache/
-.dmypy.json
-dmypy.json
-.pyre/
-
-# IDE / editor
+# Editors and notebooks
+.DS_Store
 .cursor/
+.idea/
+.vscode/
+.ipynb_checkpoints/
 
-# ---------------------------------------------------------------------------
-# MADRIX: large local artifacts — do not upload to GitHub
-# ---------------------------------------------------------------------------
+# All raw/local datasets stay outside Git; keep only the inventory document.
+/datasets/*
+!/datasets/README.md
 
-# Large dataset subtrees (local only — see datasets/README.md)
-/datasets/tahoe_shards/
-/datasets/tissue_maynard/
-/datasets/drug_features/
-
-# Raw / prep binaries directly under datasets/
-/datasets/*.h5ad
-/datasets/*.h5
-/datasets/*.hdf5
-
-# Exploration figure binaries (canonical exports live in madrix/results/)
-/datasets/exploration/**/*.pdf
-/datasets/exploration/**/*.png
-/datasets/exploration/**/*.tiff
-/datasets/exploration/**/*.tif
-/datasets/exploration/primary/*.pdf
-/datasets/exploration/primary/*.png
-
-# External reference downloads
-references/
-
-# Training logs / checkpoints
+# Models, checkpoints, arrays, and generated training state
 /lightning_logs/
+/madrix/cache/
+/madrix/results_archive/
 **/checkpoints/
-
-# Large binary / array formats anywhere in the repo
-*.h5ad
-*.h5
-*.hdf5
 *.ckpt
 *.pt
 *.pth
 *.npz
-*.npz.gz
+*.npy
+*.h5ad
+*.h5
+*.hdf5
 *.parquet
 *.feather
-*.zarr
-*.zip
-*.tar
-*.tar.gz
+*.zarr/
+*.log
 
-# Embedding / model caches
-**/molformer_*_cache.npz
-**/*_cache.npz
+# Local downloads and scratch outputs
+/references/
+/tmp/
+/output/
 
-# ML / HuggingFace caches (not .cache alone — conflicts with pytest .cache above)
-**/.cache/huggingface/
+# The only versioned result surface is the canonical Figure 1-5 contract.
+/madrix/results/**
+!/madrix/results/README.md
+!/madrix/results/FIGURE_MANIFEST.json
+!/madrix/results/Figures_MADRIX/
+!/madrix/results/Figures_MADRIX/**
 
-# Local/generated training artifacts
-.DS_Store
-/CPA_info.json
-/history.csv
-/model.pt
+!/madrix/results/01_data_exploration/
+!/madrix/results/01_data_exploration/README.md
+!/madrix/results/01_data_exploration/Figure2_generation.ipynb
+!/madrix/results/01_data_exploration/figure_inputs/
+!/madrix/results/01_data_exploration/figure_inputs/**
+!/madrix/results/01_data_exploration/figures/
+!/madrix/results/01_data_exploration/figures/Figure2/
+!/madrix/results/01_data_exploration/figures/Figure2/panels/
+!/madrix/results/01_data_exploration/figures/Figure2/panels/**
 
-# Development smoke outputs
-/madrix/results/tissue_maynard_smoke*/
-/madrix/results/tissue_maynard_v2_smoke*/
-/madrix/results/*_smoke.csv
-/madrix/results/molformer_tissue_maynard_v2_smoke_cache.npz
-/madrix/results/figures/dev/
-/madrix/results/figures/legacy/
-/madrix/results/figures/cell/
+!/madrix/results/02_modeling_performance/
+!/madrix/results/02_modeling_performance/README.md
+!/madrix/results/02_modeling_performance/Figure3_generation.ipynb
+!/madrix/results/02_modeling_performance/figure_inputs/
+!/madrix/results/02_modeling_performance/figure_inputs/**
+!/madrix/results/02_modeling_performance/figures/
+!/madrix/results/02_modeling_performance/figures/Figure3/
+!/madrix/results/02_modeling_performance/figures/Figure3/panels/
+!/madrix/results/02_modeling_performance/figures/Figure3/panels/**
+
+!/madrix/results/03_clinical_comutation/
+!/madrix/results/03_clinical_comutation/README.md
+!/madrix/results/03_clinical_comutation/Figure4_generation.ipynb
+!/madrix/results/03_clinical_comutation/figure_inputs/
+!/madrix/results/03_clinical_comutation/figure_inputs/**
+!/madrix/results/03_clinical_comutation/figures/
+!/madrix/results/03_clinical_comutation/figures/Figure4/
+!/madrix/results/03_clinical_comutation/figures/Figure4/panels/
+!/madrix/results/03_clinical_comutation/figures/Figure4/panels/**
+
+!/madrix/results/04_scrna_biology/
+!/madrix/results/04_scrna_biology/README.md
+!/madrix/results/04_scrna_biology/Figure5_generation.ipynb
+!/madrix/results/04_scrna_biology/figure_inputs/
+!/madrix/results/04_scrna_biology/figure_inputs/**
+!/madrix/results/04_scrna_biology/figures/
+!/madrix/results/04_scrna_biology/figures/Figure5/
+!/madrix/results/04_scrna_biology/figures/Figure5/panels/
+!/madrix/results/04_scrna_biology/figures/Figure5/panels/**

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build all primary data-exploration figures (E1, E2a/b, E3, E3b).
+"""Build the raw-data lineage for Figure 2 panels A-D.
 
 Canonical entry point for the exploration phase. Writes:
 
-  datasets/exploration/dataset_summary.csv
-  datasets/exploration/primary/fig_E*.{pdf,png,tiff}
+  output/exploration/dataset_summary.csv
+  output/exploration/primary/fig_E*.{pdf,png,tiff}
 """
 
 from __future__ import annotations
@@ -19,13 +19,13 @@ import pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_OUTDIR = ROOT / "datasets" / "exploration"
+DEFAULT_OUTDIR = ROOT / "output" / "exploration"
 DEFAULT_SCIPLEX = ROOT / "datasets" / "sciplex3_a549_cpa.h5ad"
 DEFAULT_TAHOE = ROOT / "datasets" / "tahoe_lung_full.h5ad"
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Build exploration-phase figures (E1–E3).")
+    p = argparse.ArgumentParser(description="Build the raw-data lineage for Figure 2.")
     p.add_argument("--outdir", type=pathlib.Path, default=DEFAULT_OUTDIR)
     p.add_argument("--skip-e1", action="store_true")
     p.add_argument("--skip-e2", action="store_true")
@@ -91,7 +91,6 @@ def main() -> None:
         run("plot_E2_drug_functions.py", "--outdir", str(primary))
     if not args.skip_e3:
         run("plot_E3_expression_cells.py", "--outdir", str(primary))
-        run("plot_E3_response_umap.py", "--outdir", str(primary))
     print("exploration figures complete", flush=True)
 
 

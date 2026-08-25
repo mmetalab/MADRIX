@@ -2,7 +2,6 @@ import anndata
 import numpy as np
 import pandas as pd
 
-from scvi.data import setup_anndata
 import cpa
 
 
@@ -17,7 +16,7 @@ def generate_synth():
             drug_name=np.array(["d1", "d2", "d3", "d4", "d5"])[np.random.randint(5, size=n_cells)],
             dose_val=np.array([0.1, 0.05, 0.5, 0.25, 0.75])[np.random.randint(5, size=n_cells)],
             covar_1=np.array(["v1", "v2"])[np.random.randint(2, size=n_cells)],
-            covar_2=np.random.randint(10, size=n_cells),
+            covar_2=np.random.randint(10, size=n_cells).astype(str),
             control=np.random.randint(10, size=n_cells),
             split=np.array(["train", "test", "ood"])[np.random.randint(3, size=n_cells)],
         )
@@ -33,16 +32,17 @@ def generate_synth():
 
     cpa.CPA.setup_anndata(
         dataset,
-        drug_key="drug_name",
-        dose_key='dose_val',
+        perturbation_key="drug_name",
+        dosage_key="dose_val",
+        control_group="d1",
         categorical_covariate_keys=["covar_1", "covar_2"],
-        control_key='control'
     )
 
     return dict(dataset=dataset)
 
 
-def test_cpa():
+def test_cpa(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     data = generate_synth()
     dataset = data["dataset"]
     model = cpa.CPA(adata=dataset,
@@ -51,5 +51,10 @@ def test_cpa():
                     doser_type='logsigm',
                     split_key='split',
                     )
-    model.train(max_epochs=3, plan_kwargs=dict(autoencoder_lr=1e-4))
+    model.train(max_epochs=3, plan_kwargs=dict(lr=1e-4), save_path=False)
+    assert not any((tmp_path / name).exists() for name in ["CPA_info.json", "history.csv", "model.pt"])
     model.predict(batch_size=1024)
+
+    explicit = tmp_path / "explicit_model"
+    model.save(str(explicit), overwrite=True)
+    assert {"CPA_info.json", "history.csv", "model.pt"} <= {path.name for path in explicit.iterdir()}

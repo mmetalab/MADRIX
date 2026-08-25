@@ -1,6 +1,6 @@
 # Extra packages used by the CPA lung-cancer research notebooks/scripts.
 # Captured from the local `cpa` conda environment; this complements, not replaces,
-# the repository pyproject/setup requirements for cpa-tools itself.
+# the repository pyproject requirements for cpa-tools itself.
 
 transformers==4.45.2
 tokenizers==0.20.3
@@ -23,6 +23,13 @@ pandas==2.3.0
 numpy==1.23.5
 scipy==1.12.0
 scikit-learn==1.6.1
+networkx==3.2.1
+nbformat>=5.10
+nbconvert>=7.16
+pillow>=10
+pypdf>=6
+pathspec>=0.12
+build>=1.2
 
 # RDKit is installed in the conda env as rdkit 2022.09.5. Install through conda:
 #   conda install -c conda-forge rdkit=2022.09.5

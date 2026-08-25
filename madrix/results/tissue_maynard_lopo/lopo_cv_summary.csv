@@ -1,8 +1,0 @@
-holdout_patient,epochs,n_predictions,n_validation_rows,n_strict_validation,median_driver_matched_rank,status,pooled_driver_state_class_median_pearson,pooled_driver_state_class_median_cosine,pooled_driver_state_class_median_top100_up,pooled_driver_state_class_matched_median_pearson,strict_patient_state_drug_median_pearson,strict_patient_state_drug_median_cosine,strict_patient_state_drug_median_top100_up,strict_patient_state_drug_matched_median_pearson
-TH205,50,27,6,0,11.0,ok,-0.07025536265488455,-0.06963889612807819,0.21,-0.07025536265488455,,,,
-TH225,50,27,0,0,27.0,ok,,,,,,,,
-TH226,50,27,7,1,17.0,ok,-0.25083994451295566,-0.25056794537494054,0.165,-0.25083994451295566,0.4155180896729396,0.4157981126185781,0.21,0.4155180896729396
-TH227,50,27,13,0,17.0,ok,0.0971326475270436,0.0972355120613936,0.25,-0.0196784811401224,,,,
-TH231,50,27,13,0,19.0,ok,0.4018090373033679,0.4024665392671962,0.37,0.282981437213986,,,,
-TH238,50,216,0,0,14.0,ok,,,,,,,,
-TH248,50,297,54,0,14.0,ok,0.4535236886512577,0.45358832272520316,0.28,0.4535236886512577,,,,

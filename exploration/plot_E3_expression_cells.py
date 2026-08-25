@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import scanpy as sc
 
-from cell_figure_style import (
+from madrix.scripts.common.cell_figure_style import (
     EXPLORATION_ANNOTATION_PT,
     EXPLORATION_FONT_PT,
     OKABE_ITO,
