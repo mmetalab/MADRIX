@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results — Figure 4
 
-`Figure4_generation.ipynb` regenerates the seven standalone clinical co-mutation panels corresponding to `../Figures_MADRIX/Figure4.pdf`.
+`Figure4_generation.ipynb` regenerates the seven standalone clinical co-mutation panels corresponding to `../Figures_MADRIX/Figure4.pdf`. `tutorial_Figure4_generation.ipynb` explains that pipeline from the committed clinical tables through the Kaplan–Meier helpers, with a comment on every executable line.
 
 | Panel | Content | Cached input |
 |---|---|---|

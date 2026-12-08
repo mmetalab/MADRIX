@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results — Figure 5
 
-`Figure5_generation.ipynb` regenerates the eight standalone single-cell biology panels corresponding to `../Figures_MADRIX/Figure5.pdf`.
+`Figure5_generation.ipynb` regenerates the eight standalone single-cell biology panels corresponding to `../Figures_MADRIX/Figure5.pdf`. `tutorial_Figure5_generation.ipynb` explains that pipeline from the Maynard and GDC caches through each plotting helper, with a comment on every executable line.
 
 | Panel | Content | Cached input |
 |---|---|---|

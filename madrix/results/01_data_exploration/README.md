@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results — Figure 2
 
-`Figure2_generation.ipynb` regenerates the four standalone data-exploration panels corresponding to `../Figures_MADRIX/Figure2.pdf`.
+`Figure2_generation.ipynb` regenerates the four standalone data-exploration panels corresponding to `../Figures_MADRIX/Figure2.pdf`. `tutorial_Figure2_generation.ipynb` explains that pipeline from the exploration scripts through the frozen caches to each plotting helper, with a comment on every executable line.
 
 | Panel | Content | Cached input |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results — Figure 3
 
-`Figure3_generation.ipynb` regenerates the six standalone model-performance panels corresponding to `../Figures_MADRIX/Figure3.pdf`.
+`Figure3_generation.ipynb` regenerates the six standalone model-performance panels corresponding to `../Figures_MADRIX/Figure3.pdf`. `tutorial_Figure3_generation.ipynb` explains that pipeline from the training tables through the frozen caches to each plotting helper, with a comment on every executable line.
 
 | Panel | Content | Cached input |
 |---|---|---|
