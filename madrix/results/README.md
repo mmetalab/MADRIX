@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results
 
-This directory is the supported, offline-ready reproduction boundary for the MADRIX main figures. The reference composites in `Figures_MADRIX/` are unchanged. Each Figure 2-5 section contains an executed `cpa` notebook, compact processed inputs, and standalone PDF/PNG panels. Figure 1 remains unchanged and has no generation notebook.
+This directory is the supported, offline-ready reproduction boundary for the MADRIX main figures. The reference composites in `Figures_MADRIX/` are unchanged. Each Figure 2-5 section contains a self-contained generation notebook (plot helpers and optional rebuild logic inlined), compact processed inputs, and standalone PDF/PNG panels. Figure 1 remains unchanged and has no generation notebook.
 
 | Section | Reference | Notebook | Tutorial | Panels |
 |---|---|---|---|---:|
@@ -18,4 +18,4 @@ conda run -n cpa jupyter nbconvert --to notebook --execute --inplace \
   madrix/results/01_data_exploration/Figure2_generation.ipynb
 ```
 
-The notebooks do not use the network, retrain models, process large H5AD files, or assemble final composites. They overwrite only their own `figures/FigureN/panels/` directory. Each `tutorial_FigureN_generation.ipynb` is the line-by-line explanation of the matching runner: cache columns, upstream script names, and the plotting helper that draws each panel.
+By default (`REBUILD_FROM_RAW = False`) the notebooks read committed `figure_inputs/` tables, draw panels with inlined helpers, and overwrite only their own `figures/FigureN/panels/` directory. They do not use the network or retrain models. Set `REBUILD_FROM_RAW = True` in Figures 2, 4, and 5 to rebuild supported tables from local `datasets/` when those files are present; Figure 3 and other training-derived caches stay frozen. Each `tutorial_FigureN_generation.ipynb` is the line-by-line explanation of the matching runner.

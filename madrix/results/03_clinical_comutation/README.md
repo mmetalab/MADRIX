@@ -1,6 +1,6 @@
 # Canonical Figures_MADRIX results — Figure 4
 
-`Figure4_generation.ipynb` regenerates the seven standalone clinical co-mutation panels corresponding to `../Figures_MADRIX/Figure4.pdf`. `tutorial_Figure4_generation.ipynb` explains that pipeline from the committed clinical tables through the Kaplan–Meier helpers, with a comment on every executable line.
+`Figure4_generation.ipynb` regenerates the seven standalone clinical co-mutation panels corresponding to `../Figures_MADRIX/Figure4.pdf`. Kaplan–Meier helpers are inlined. `tutorial_Figure4_generation.ipynb` explains every executable line.
 
 | Panel | Content | Cached input |
 |---|---|---|
@@ -12,6 +12,4 @@
 | F | Cisplatin priority-gene heatmap | `figure_inputs/cisplatin_priority_gene_levels.csv` |
 | G | Five priority-gene boxplot row | `figure_inputs/cisplatin_priority_gene_levels.csv` |
 
-The case-level cache retains group assignments so cohort sizes, risk tables, and log-rank tests are reproduced offline. Outputs are written only to `figures/Figure4/panels/`.
-
-The supported boundary is the committed processed input tables above. They were derived from TCGA/GDC mutation, clinical, drug, and cisplatin-response analyses; the superseded raw plotting branches are intentionally not part of the public package.
+Default path reads the committed caches. With `REBUILD_FROM_RAW = True`, panels A–E rebuild from local TCGA/GDC tables under `datasets/tcga_bronchus_lung/`. Panels F–G always use the frozen cisplatin priority-gene predictions. Outputs go only to `figures/Figure4/panels/`.
